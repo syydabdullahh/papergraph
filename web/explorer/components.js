@@ -225,6 +225,7 @@ export async function api(path, params) {
   if (!response.ok) {
     const error = new Error(typeof value.error === "string" ? value.error : "The request could not be completed.");
     error.candidates = Array.isArray(value.candidates) ? value.candidates : [];
+    error.parameter = typeof value.parameter === "string" ? value.parameter : null;
     error.status = response.status;
     throw error;
   }

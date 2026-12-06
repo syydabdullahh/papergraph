@@ -1,0 +1,4 @@
+networkx==3.7
+uvicorn==0.55.0
+click==8.5.1
+h11==0.16.0

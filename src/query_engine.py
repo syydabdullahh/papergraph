@@ -59,6 +59,10 @@ METHOD_LIMIT = "Only accepted USES_METHOD relationships establish reported use. 
 class QueryInputError(ValueError):
     """A query or one of its parameters is unsupported."""
 
+    def __init__(self, message: str, *, public_message: str | None = None) -> None:
+        super().__init__(message)
+        self.public_message = message if public_message is None else public_message
+
 
 class InvalidIdentifierError(QueryInputError):
     """The supplied identifier fails the graph's syntax or type contract."""
@@ -73,7 +77,9 @@ class AmbiguousEntityError(QueryInputError):
 
     def __init__(self, label: str, candidates: list[Record]) -> None:
         self.candidates = candidates
-        super().__init__(f"Ambiguous label {label!r}. Choose a canonical identifier from the candidates.")
+        self.parameter: str | None = None
+        super().__init__(f"Ambiguous label {label!r}. Choose a canonical identifier from the candidates.",
+                         public_message="Ambiguous label. Choose a canonical identifier from the candidates.")
 
 
 class SearchLimitReachedError(Exception):
@@ -263,7 +269,8 @@ class QueryEngine:
                     return candidates[0]
                 if candidates:
                     raise AmbiguousEntityError(text, [self._entity(candidate) for candidate in candidates])
-                raise EntityNotFoundError(f"No {' or '.join(kinds)} matches label {text!r}")
+                raise EntityNotFoundError(f"No {' or '.join(kinds)} matches label {text!r}",
+                                          public_message=f"No {' or '.join(kinds)} matches the supplied label.")
         else:
             raise QueryInputError("An entity selector must be a nonempty label or canonical identifier")
         try:
@@ -271,7 +278,8 @@ class QueryEngine:
         except GraphValidationError as exc:
             raise InvalidIdentifierError(str(exc)) from exc
         if key not in self._graph:
-            raise EntityNotFoundError(f"No graph entity has identifier {key!r}")
+            raise EntityNotFoundError(f"No graph entity has identifier {key!r}",
+                                      public_message="No graph entity has the supplied identifier.")
         if direct_type(self._graph.nodes[key]) not in kinds:
             raise InvalidIdentifierError(f"{key!r} identifies a {kind}, expected {' or '.join(kinds)}")
         return key
@@ -280,11 +288,19 @@ class QueryEngine:
         selectors = {**spec.required, **spec.optional}
         unsupported = parameters.keys() - selectors.keys() - set(spec.options) - {"edge_limit", "result_limit"}
         if unsupported:
-            raise QueryInputError(f"Unsupported query parameters {sorted(unsupported)}")
+            raise QueryInputError(f"Unsupported query parameters {sorted(unsupported)}",
+                                  public_message="Unsupported parameters for this query.")
         missing = spec.required.keys() - parameters.keys()
         if missing:
             raise QueryInputError(f"Missing query parameters {sorted(missing)}")
-        keys = {name: self.resolve(parameters[name], kinds) for name, kinds in selectors.items() if name in parameters}
+        keys = {}
+        for name, kinds in selectors.items():
+            if name in parameters:
+                try:
+                    keys[name] = self.resolve(parameters[name], kinds)
+                except AmbiguousEntityError as exc:
+                    exc.parameter = name
+                    raise
         options = {}
         if "primary_only" in spec.options:
             value = parameters.get("primary_only", False)
@@ -301,7 +317,8 @@ class QueryEngine:
     def execute(self, query_id: str, **parameters: object) -> Record:
         """Run a named query and return a JSON-ready page of verified witnesses."""
         if not isinstance(query_id, str) or query_id not in QUERIES:
-            raise QueryInputError(f"Unsupported query {query_id!r}. Expected Q1 through Q13.")
+            raise QueryInputError(f"Unsupported query {query_id!r}. Expected Q1 through Q13.",
+                                  public_message="Unsupported query. Expected Q1 through Q13.")
         spec = QUERIES[query_id]
         keys, options = self._inputs(spec, parameters)
         maximum_edges = MAX_EXAMINED_EDGES if query_id == "Q6" else MAX_JOIN_STEPS

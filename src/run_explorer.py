@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import mimetypes
 from dataclasses import dataclass
 from html import escape
 from http import HTTPStatus
@@ -17,7 +16,9 @@ from uuid import uuid4
 from .graph_explorer import GraphExplorer, StaleAuthorityError, timed
 from .graph_schema import Record
 from .knowledge_graph import parse_json
-from .query_engine import AmbiguousEntityError, EntityNotFoundError, QueryInputError
+from .query_engine import (
+    AmbiguousEntityError, EntityNotFoundError, InvalidIdentifierError, QueryInputError,
+)
 from .research_discovery import ResearchDiscovery
 from .research_library import ResearchLibrary
 from .run_queries import REVIEW_PATH
@@ -26,9 +27,11 @@ ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web" / "explorer"
 MAX_BODY = 131_072
 INSTANCE_HEADER = "X-PaperGraph-Instance"
-STATIC_TYPES = {".css", ".js", ".woff2"}
-READ_ENDPOINTS = {"/api/bootstrap", "/api/analytics", "/api/evidence", "/api/search",
-                  "/api/library/options", "/api/library/suggestions"}
+STATIC_TYPES = {
+    ".css": "text/css; charset=utf-8",
+    ".js": "text/javascript; charset=utf-8",
+    ".woff2": "font/woff2",
+}
 LOOPBACK_HOSTS = {"127.0.0.1", "localhost"}
 
 
@@ -85,21 +88,158 @@ def _page(web: Path, route: str) -> bytes:
     ).encode("utf-8")
 
 
+SECURITY_HEADERS = {
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; "
+                               "img-src 'self' data: blob:; frame-ancestors 'none'; base-uri 'none'; object-src 'none'",
+}
+
+
+@dataclass(frozen=True)
+class Response:
+    status: HTTPStatus
+    body: bytes
+    content_type: str
+    api: bool = False
+
+    @classmethod
+    def json(cls, status: HTTPStatus, value: Record) -> "Response":
+        return cls(status, json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8"),
+                   "application/json; charset=utf-8", api=True)
+
+    def headers(self, instance: str | None) -> dict[str, str]:
+        headers = {"Content-Type": self.content_type, "Content-Length": str(len(self.body)), **SECURITY_HEADERS}
+        if self.api and instance is not None:
+            headers[INSTANCE_HEADER] = instance
+        return headers
+
+
+def error_response(error: Exception, *, public: bool = False) -> Response:
+    status = HTTPStatus.BAD_REQUEST
+    if isinstance(error, (StaleAuthorityError, AmbiguousEntityError)):
+        status = HTTPStatus.CONFLICT
+    if isinstance(error, EntityNotFoundError):
+        status = HTTPStatus.NOT_FOUND
+
+    if not public or isinstance(error, StaleAuthorityError):
+        message = str(error)
+    elif isinstance(error, InvalidIdentifierError):
+        message = "Supply a valid structured identifier for this selection."
+    elif isinstance(error, QueryInputError):
+        message = error.public_message
+    else:
+        message = "PaperGraph could not read the request parameters."
+    details = {"error": message}
+    if isinstance(error, AmbiguousEntityError):
+        details["candidates"] = error.candidates
+        if error.parameter is not None:
+            details["parameter"] = error.parameter
+    return Response.json(status, details)
+
+
+def post_length(value: str, content_type: str) -> int:
+    try:
+        length = int(value)
+    except ValueError:
+        length = 0
+    if not 0 < length <= MAX_BODY or content_type != "application/json":
+        raise QueryInputError("Send an application/json request within the size limit")
+    return length
+
+
+class ExplorerHTTP:
+    """Shared pages, API dispatch and snapshot validation for both HTTP transports."""
+
+    def __init__(self, explorer: GraphExplorer, web: Path = WEB) -> None:
+        self.explorer = explorer
+        self.web = web.resolve()
+        self.instance = uuid4().hex
+        discovery = ResearchDiscovery(explorer)
+        library = ResearchLibrary(discovery)
+        self.queries = {
+            "/api/bootstrap": explorer.bootstrap,
+            "/api/analytics": discovery.analytics,
+            "/api/evidence": discovery.evidence_examples,
+            "/api/library/options": library.options,
+        }
+        self.search = {
+            "/api/search": explorer.search_page,
+            "/api/library/suggestions": library.suggestions,
+        }
+        self.operations = {
+            "/api/neighborhood": explorer.neighborhood,
+            "/api/inspect": explorer.inspect,
+            "/api/connections": explorer.connections,
+            "/api/query": explorer.query,
+            "/api/export": explorer.export,
+            "/api/profile": discovery.profile,
+            "/api/library": library.search,
+        }
+
+    def check_instance(self, expected: str | None) -> None:
+        if expected is not None and expected != self.instance:
+            raise StaleAuthorityError("PaperGraph was restarted. Reload this page to use the current snapshot.")
+        self.explorer.assert_current()
+
+    def get(self, path: str, query: str, instance: str | None, *, public: bool = False) -> Response:
+        if not path.startswith("/api/"):
+            return self.asset(path)
+        self.check_instance(instance)
+        if path in self.queries:
+            result = self.queries[path]()
+        elif path in self.search:
+            try:
+                term = parse_qs(query, max_num_fields=64 if public else None).get("q", [""])[0]
+            except ValueError as exc:
+                raise QueryInputError("Too many search parameters") from exc
+            if path == "/api/search" and len(term) > 240:
+                raise QueryInputError("Search text is limited to 240 characters")
+            result = self.search[path](term)
+        else:
+            raise EntityNotFoundError("Unknown endpoint")
+        self.explorer.assert_current()
+        return Response.json(HTTPStatus.OK, result)
+
+    def asset(self, path: str) -> Response:
+        route = PAGE_ALIASES.get(path, path)
+        if route in PAGES:
+            try:
+                return Response(HTTPStatus.OK, _page(self.web, route), "text/html; charset=utf-8")
+            except OSError:
+                return Response.json(HTTPStatus.INTERNAL_SERVER_ERROR,
+                                     {"error": "PaperGraph page assets are unavailable."})
+        try:
+            asset = (self.web / path.lstrip("/")).resolve()
+            if not asset.is_relative_to(self.web) or asset.suffix not in STATIC_TYPES or not asset.is_file():
+                raise EntityNotFoundError("Asset not found")
+            content = asset.read_bytes()
+        except OSError:
+            return Response.json(HTTPStatus.INTERNAL_SERVER_ERROR,
+                                 {"error": "PaperGraph static assets are unavailable."})
+        return Response(HTTPStatus.OK, content, STATIC_TYPES[asset.suffix])
+
+    def post(self, path: str, body: bytes, instance: str | None) -> Response:
+        operation = self.operations.get(path)
+        if operation is None:
+            raise EntityNotFoundError("Unknown endpoint")
+        value = parse_json(body, "Request body")
+        if not isinstance(value, dict):
+            raise QueryInputError("Request parameters must be a JSON object")
+        try:
+            signature(operation).bind(**value)
+        except TypeError as exc:
+            raise QueryInputError(str(exc), public_message="Supply the parameters expected by this operation.") from exc
+        self.check_instance(instance)
+        result = timed(operation, **value)
+        self.explorer.assert_current()
+        return Response.json(HTTPStatus.OK, result)
+
+
 def make_server(explorer: GraphExplorer, port: int, web: Path = WEB) -> ThreadingHTTPServer:
     """Bind the API and bundled assets to the local machine."""
-    home = web.resolve()
-    discovery = ResearchDiscovery(explorer)
-    library = ResearchLibrary(discovery)
-    instance = uuid4().hex
-    operations = {
-        "/api/neighborhood": explorer.neighborhood,
-        "/api/inspect": explorer.inspect,
-        "/api/connections": explorer.connections,
-        "/api/query": explorer.query,
-        "/api/export": explorer.export,
-        "/api/profile": discovery.profile,
-        "/api/library": library.search,
-    }
+    application = ExplorerHTTP(explorer, web)
 
     class Handler(BaseHTTPRequestHandler):
         def parse_request(self) -> bool:
@@ -109,8 +249,8 @@ def make_server(explorer: GraphExplorer, port: int, web: Path = WEB) -> Threadin
             allowed = LOOPBACK_HOSTS | {f"{name}:{self.server.server_port}" for name in LOOPBACK_HOSTS}
             if len(hosts) == 1 and hosts[0].lower() in allowed:
                 return True
-            self._send(HTTPStatus.MISDIRECTED_REQUEST, b'{"error":"Use the local PaperGraph URL."}',
-                       "application/json; charset=utf-8")
+            self._send(Response(HTTPStatus.MISDIRECTED_REQUEST, b'{"error":"Use the local PaperGraph URL."}',
+                                "application/json; charset=utf-8"))
             return False
 
         def send_error(self, code, message=None, explain=None) -> None:
@@ -119,126 +259,44 @@ def make_server(explorer: GraphExplorer, port: int, web: Path = WEB) -> Threadin
 
         def log_request(self, code="-", size="-") -> None:
             path = getattr(self, "path", "").partition("?")[0]
-            route = path if path in READ_ENDPOINTS or path in operations or path in PAGES else "(other)"
+            known = path in application.queries or path in application.search or path in application.operations
+            route = path if known or path in PAGES else "(other)"
             method = self.command if self.command in {"GET", "POST"} else "HTTP"
             self.log_message("%s %s %s %s", method, route, code, size)
 
-        def _send(self, status: HTTPStatus, data: bytes, content_type: str, *, api: bool = False) -> None:
-            self.send_response(status)
-            self.send_header("Content-Type", content_type)
-            self.send_header("Content-Length", str(len(data)))
-            self.send_header("Cache-Control", "no-store")
-            if api:
-                self.send_header(INSTANCE_HEADER, instance)
-            self.send_header("X-Content-Type-Options", "nosniff")
-            self.send_header("Referrer-Policy", "no-referrer")
-            self.send_header("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline'; "
-                             "img-src 'self' data: blob:; frame-ancestors 'none'; base-uri 'none'; object-src 'none'")
+        def _send(self, response: Response) -> None:
+            self.send_response(response.status)
+            for name, value in response.headers(application.instance).items():
+                self.send_header(name, value)
             try:
                 self.end_headers()
-                self.wfile.write(data)
+                self.wfile.write(response.body)
             except ConnectionError:
                 self.close_connection = True
-
-        def _json(self, status: HTTPStatus, value: Record) -> None:
-            self._send(status, json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8"),
-                       "application/json; charset=utf-8", api=True)
-
-        def _check_instance(self) -> None:
-            expected = self.headers.get(INSTANCE_HEADER)
-            if expected is not None and expected != instance:
-                raise StaleAuthorityError("PaperGraph was restarted. Reload this page to use the current snapshot.")
-            explorer.assert_current()
-
-        def _error(self, error: Exception) -> None:
-            status = HTTPStatus.BAD_REQUEST
-            details = {"error": str(error)}
-            if isinstance(error, (StaleAuthorityError, AmbiguousEntityError)):
-                status = HTTPStatus.CONFLICT
-            if isinstance(error, AmbiguousEntityError):
-                details["candidates"] = error.candidates
-            if isinstance(error, EntityNotFoundError):
-                status = HTTPStatus.NOT_FOUND
-            self._json(status, details)
 
         def do_GET(self) -> None:
             try:
                 url = urlsplit(self.path)
             except ValueError:
-                self._error(QueryInputError("Invalid request URL"))
-                return
-            if url.path.startswith("/api/"):
-                try:
-                    self._check_instance()
-                    if url.path == "/api/bootstrap":
-                        result = explorer.bootstrap()
-                    elif url.path == "/api/analytics":
-                        result = discovery.analytics()
-                    elif url.path == "/api/evidence":
-                        result = discovery.evidence_examples()
-                    elif url.path == "/api/library/options":
-                        result = library.options()
-                    elif url.path == "/api/library/suggestions":
-                        result = library.suggestions(parse_qs(url.query).get("q", [""])[0])
-                    elif url.path == "/api/search":
-                        term = parse_qs(url.query).get("q", [""])[0]
-                        if len(term) > 240:
-                            raise QueryInputError("Search text is limited to 240 characters")
-                        result = explorer.search_page(term)
-                    else:
-                        raise EntityNotFoundError("Unknown endpoint")
-                    explorer.assert_current()
-                    self._json(HTTPStatus.OK, result)
-                except (ValueError, StaleAuthorityError) as exc:
-                    self._error(exc)
-                return
-            route = PAGE_ALIASES.get(url.path, url.path)
-            if route in PAGES:
-                try:
-                    content = _page(home, route)
-                except OSError:
-                    self._json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "PaperGraph page assets are unavailable."})
-                    return
-                self._send(HTTPStatus.OK, content, "text/html; charset=utf-8")
+                self._send(error_response(QueryInputError("Invalid request URL")))
                 return
             try:
-                asset = (home / url.path.lstrip("/")).resolve()
-                if not asset.is_relative_to(home) or asset.suffix not in STATIC_TYPES or not asset.is_file():
-                    self._error(EntityNotFoundError("Asset not found"))
-                    return
-                content = asset.read_bytes()
-            except OSError:
-                self._json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "PaperGraph static assets are unavailable."})
-                return
-            mime = mimetypes.guess_type(asset)[0] or "application/octet-stream"
-            if asset.suffix in {".css", ".js"}:
-                mime += "; charset=utf-8"
-            self._send(HTTPStatus.OK, content, mime)
+                self._send(application.get(url.path, url.query, self.headers.get(INSTANCE_HEADER)))
+            except (ValueError, StaleAuthorityError) as exc:
+                self._send(error_response(exc))
 
         def do_POST(self) -> None:
             try:
-                operation = operations.get(urlsplit(self.path).path)
-                if operation is None:
+                path = urlsplit(self.path).path
+                if path not in application.operations:
                     raise EntityNotFoundError("Unknown endpoint")
-                length = int(self.headers.get("Content-Length", "0"))
-                if not 0 < length <= MAX_BODY or self.headers.get_content_type() != "application/json":
-                    raise QueryInputError("Send an application/json request within the size limit")
+                length = post_length(self.headers.get("Content-Length", "0"), self.headers.get_content_type())
                 body = self.rfile.read(length)
                 if len(body) != length:
                     raise QueryInputError("The request body is incomplete")
-                value = parse_json(body, "Request body")
-                if not isinstance(value, dict):
-                    raise QueryInputError("Request parameters must be a JSON object")
-                try:
-                    signature(operation).bind(**value)
-                except TypeError as exc:
-                    raise QueryInputError(str(exc)) from exc
-                self._check_instance()
-                result = timed(operation, **value)
-                explorer.assert_current()
-                self._json(HTTPStatus.OK, result)
+                self._send(application.post(path, body, self.headers.get(INSTANCE_HEADER)))
             except (ValueError, StaleAuthorityError) as exc:
-                self._error(exc)
+                self._send(error_response(exc))
 
     return ExplorerServer(("127.0.0.1", port), Handler)
 

@@ -21,6 +21,14 @@ The [requirements file](requirements.txt) declares these separately installed pa
 
 Redistributions of BSD-3-Clause dependencies must retain their copyright notices, conditions, and disclaimers and observe the non-endorsement clause. If redistributing Requests, include the Apache-2.0 license, preserve applicable notices and any required `NOTICE` attributions, and identify modified files where applicable. For an installer, image, or other distribution that bundles Python packages, check the licenses and notices for the exact direct and transitive versions shipped. Requests and python-dotenv are unpinned in this repository.
 
+The [deployment requirements](requirements-deploy.txt) install NetworkX and the following additional packages separately. Their distributions carry their own license notices.
+
+| Component | License | Use in PaperGraph |
+| --- | --- | --- |
+| Uvicorn 0.55.0 | BSD-3-Clause. [Uvicorn package and attribution](https://pypi.org/project/uvicorn/0.55.0/) | ASGI server. |
+| Click 8.5.1 | BSD-3-Clause. [Click package and attribution](https://pypi.org/project/click/8.5.1/) | Uvicorn dependency maintained by Pallets. |
+| h11 0.16.0 | MIT. [h11 package and attribution](https://pypi.org/project/h11/0.16.0/) | Uvicorn's HTTP/1.1 protocol implementation. |
+
 ## OpenAlex metadata and research content
 
 PaperGraph uses a fixed scholarly metadata snapshot derived from OpenAlex, maintained by Impactstory, Inc. (doing business as OpenAlex). OpenAlex releases its own data under CC0 1.0 Universal. The public snapshot preserves OpenAlex identifiers and available source provenance. Rights in publications and other third-party material follow the relevant source terms. Open-access indicators and publication links alone do not establish redistribution rights. [OpenAlex](https://openalex.org/) · [OpenAlex license documentation](https://help.openalex.org/data/licenses/) · [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) · [OpenAlex terms](https://openalex.org/OpenAlex_termsofservice.pdf)

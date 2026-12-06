@@ -190,7 +190,7 @@ class GraphExplorer:
     def _node(self, value: object) -> NodeId:
         key = decode_id(value)
         if key not in self.graph:
-            raise EntityNotFoundError(f"Unknown entity {value!r}")
+            raise EntityNotFoundError(f"Unknown entity {value!r}", public_message="Unknown entity.")
         return key
 
     def _edge(self, value: object) -> EdgeKey:

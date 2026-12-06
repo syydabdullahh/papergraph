@@ -41,13 +41,16 @@ flowchart TD
         Enriched --> Replay
     end
 
-    subgraph runtime["Local read-only application"]
+    subgraph runtime["Read-only application"]
         Validate["Validate and load the snapshot"]
         Validate --> Engines["Query and reasoning engines"]
         Validate --> Views["Graph, profile, library, and analytics views"]
         Engines --> Views
-        Views --> HTTP["Python loopback HTTP server and JSON API"]
-        Browser["Browser interface and Cytoscape.js"] <-->|"Local requests and responses"| HTTP
+        Views --> HTTP["Shared pages and JSON API"]
+        HTTP --- Local["Loopback HTTP server"]
+        HTTP --- Hosted["Uvicorn ASGI server"]
+        Browser["Browser interface and Cytoscape.js"] <--> Local
+        Browser <--> Hosted
     end
 
     Raw --> Validate
@@ -57,7 +60,7 @@ flowchart TD
     Enriched --> Validate
 ```
 
-The offline workflow produces the graph artifacts and reports. The local server validates the graph and its inputs at startup. Browser queries run against that validated snapshot. See the [application architecture](docs/application_architecture.md) and [integration workflow](docs/system_integration.md).
+The offline workflow produces the graph artifacts and reports. Both servers validate the graph and its inputs at startup. Browser queries run against that validated snapshot. See the [application architecture](docs/application_architecture.md) and [integration workflow](docs/system_integration.md).
 
 ## Knowledge graph statistics
 
@@ -122,6 +125,8 @@ python3.13 -m venv .venv
 
 Open [PaperGraph on loopback](http://127.0.0.1:8765/). Pass `--port 8777` to the server command if the default port is busy. Stop the server with **Ctrl+C**. The interface and snapshot work offline after installation. Opening an original paper or DOI can require an internet connection and publisher access.
 
+For public hosting, use the separate [Render deployment guide](docs/deployment.md) and the [pinned deployment requirements](requirements-deploy.txt).
+
 ## Usage
 
 1. Open **Research Library** and search for `Machine learning models and bankruptcy prediction`. Open the profile and inspect an affiliation attached to a specific authorship.
@@ -136,6 +141,7 @@ Run the Python suite and offline replay from the project root. On POSIX, use `.v
 ```powershell
 .\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe -B -m src.verify_integration --report .venv/qa/integration.json
+.\.venv\Scripts\python.exe -B -m src.verify_release
 ```
 
 The replay rebuilds the pipeline in a disposable directory, compares eight deterministic artifacts, and verifies proof witnesses, API behavior, and public evidence boundaries.
@@ -163,7 +169,7 @@ See the [public evidence record and rebuild order](docs/method_evidence_review.m
 ## Privacy and security
 
 - The public snapshot omits private reviewer identifiers, the author email addresses identified in the raw metadata, and the session value previously present in a publication-source URL. Scholarly names, canonical IDs, and recorded institutional affiliations are retained.
-- The server binds to `127.0.0.1` and exposes read-only research operations. It validates graph and authority checksums at startup and refuses requests tied to stale graph authority or a previous server instance.
+- Both servers expose read-only research operations and refuse requests tied to stale graph authority or a previous server instance. The offline entry point binds to `127.0.0.1`. The [production entry point](docs/deployment.md) adds explicit hostname validation, readiness checks, and resource limits.
 - The application serves its browser assets locally. The public integration tests check all 100 profiles for abstract withholding and confirm that graph inspection and exports refuse the five withheld relationships.
 
 ## Future development

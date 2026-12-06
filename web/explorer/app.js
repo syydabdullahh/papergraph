@@ -488,8 +488,7 @@ async function runQuery(queryId, parameters, index = 0) {
   } catch (error) {
     if (nonce !== state.viewRequest) return;
     if (studio && error.candidates?.length) {
-      const term = error.message.match(/['"]([^'"]+)['"]/u)?.[1];
-      const field = [...$("query-fields").querySelectorAll("input")].find(input => input.value.trim() === term);
+      const field = [...$("query-fields").querySelectorAll("input")].find(input => input.name === error.parameter);
       field?.setAttribute("aria-invalid", "true");
     }
     queryFailure(error);
