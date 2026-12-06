@@ -1,0 +1,55 @@
+{
+  "version": "0.2.0",
+  "entries": [
+    {
+      "id": "m0001",
+      "preferred_label": "k-means clustering",
+      "definition": "A clustering procedure that assigns observations to k clusters and updates the cluster means.",
+      "aliases": ["k-means", "k means", "kmeans", "k-means algorithm"],
+      "ambiguous_terms": ["clustering", "centroid-based clustering"],
+      "include": "Explicit k-means terminology with context identifying the procedure.",
+      "exclude": "Generic clustering, k-medoids and separately specified variants whose equivalence has not been reviewed.",
+      "approval_status": "proposed"
+    },
+    {
+      "id": "m0002",
+      "preferred_label": "k-fold cross-validation",
+      "definition": "Evaluation that partitions data into k folds and rotates the held-out fold.",
+      "aliases": ["k fold cross validation", "k-fold CV", "k fold CV"],
+      "ambiguous_terms": ["cross-validation", "cross validation", "CV"],
+      "include": "Explicit k-fold cross-validation or an identified fold count used in this procedure.",
+      "exclude": "Generic cross-validation, an unspecified CV abbreviation, and a single train/test split.",
+      "approval_status": "proposed"
+    },
+    {
+      "id": "m0003",
+      "preferred_label": "Logistic regression",
+      "definition": "A regression model that relates predictors to outcome probabilities through a logistic link.",
+      "aliases": ["logit regression", "logistic regression model", "logistic regression models"],
+      "ambiguous_terms": ["regression", "LR", "logit"],
+      "include": "A logistic regression model identified by its full name or equivalent unambiguous wording.",
+      "exclude": "General regression, linear regression, and the abbreviation LR without resolving context.",
+      "approval_status": "proposed"
+    },
+    {
+      "id": "m0004",
+      "preferred_label": "Random forest",
+      "definition": "An ensemble of randomized decision trees whose predictions are aggregated.",
+      "aliases": ["random forests", "random forest model", "random forest models"],
+      "ambiguous_terms": ["RF", "tree ensemble"],
+      "include": "Explicit random forest identification, including classification or regression.",
+      "exclude": "Unspecified tree ensembles, bagging alone, boosting, or RF without resolving context.",
+      "approval_status": "proposed"
+    },
+    {
+      "id": "m0005",
+      "preferred_label": "Principal component analysis",
+      "definition": "A linear projection onto directions of greatest variance in the data.",
+      "aliases": ["principal components analysis"],
+      "ambiguous_terms": ["PCA", "dimensionality reduction"],
+      "include": "Specifically identified principal component analysis used for projection or feature construction.",
+      "exclude": "Generic projection, kernel PCA as a separate variant, and unresolved uses of PCA.",
+      "approval_status": "proposed"
+    }
+  ]
+}

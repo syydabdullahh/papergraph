@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-theme-key="papergraph-theme">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAFAF9">
+  <title>$title</title>
+  <script src="/appearance.js"></script>
+  <link rel="stylesheet" href="/shell.css">
+  <link rel="stylesheet" href="/ui.css">
+  <link rel="stylesheet" href="/$stylesheet">
+  $vendor
+  <script type="module" src="/$entry"></script>
+</head>
+<body class="page-$page">
+  <a class="skip-link" href="#$main">Skip to main content</a>
+  <header class="app-bar">
+    <a class="brand" href="/" aria-label="PaperGraph home"><span class="brand-mark" data-icon="brand"></span><span>Paper<span class="brand-accent">Graph</span></span></a>
+    <div class="nav-shell">
+      <button class="icon-button nav-toggle" id="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation" data-icon="menu"></button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        $navigation
+      </nav>
+    </div>
+    <div class="search-shell" role="search" aria-label="Research entities">
+      <label class="search-box" for="entity-search">
+        <span data-icon="search"></span>
+        <input type="search" id="entity-search" role="combobox" aria-label="Find an entity" aria-autocomplete="list" aria-keyshortcuts="/" autocomplete="off" maxlength="240" placeholder="Search papers, authors, methods…" aria-controls="search-options" aria-expanded="false">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <div id="search-results" class="search-results surface" hidden>
+        <div id="search-status" class="search-status" role="status"></div>
+        <div id="search-options" role="listbox" aria-label="Matching entities"></div>
+      </div>
+    </div>
+    <div class="app-actions">
+      <span class="snapshot-tag" id="snapshot-tag"><span class="status-dot" aria-hidden="true"></span><span id="snapshot-state" role="status">Validating snapshot…</span></span>
+      <button class="icon-button" id="theme" type="button" title="Switch to dark theme" aria-label="Switch to dark theme" data-icon="moon"></button>
+    </div>
+  </header>
+$content
+  <footer class="site-footer">
+    <span>Developed by <strong>Syed Abdullah Bin Masood</strong></span>
+    <span>© 2026 PaperGraph</span>
+  </footer>
+  <div id="toast" class="toast surface" role="status" hidden></div>
+</body>
+</html>

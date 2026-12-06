@@ -1,0 +1,68 @@
+{
+  "format_version": 1,
+  "distribution": "public_derivative",
+  "historical_queue_sha256": "532389244d137aeaae43d778de78135a8803cbf9b68814389f30b67a8084c9ca",
+  "vocabulary_release": "0.2.0",
+  "vocabulary_sha256": "47aed01d8c62135171f927462e80dcaa92fb6768bbfe5c13ea474e4ed9082140",
+  "records": [
+    {
+      "review_id": "47-01",
+      "paper_id": "https://openalex.org/W2606916050",
+      "method_id": "m0003",
+      "predicate": "DESCRIBES_METHOD",
+      "scope": "bankruptcy prediction keyword mapping",
+      "status": "unassessed",
+      "source": {
+        "kind": "keyword",
+        "path": "data/cleaned_papers.json",
+        "pointer": "/30/keywords/18/name",
+        "snapshot_sha256": "da754d6a3577b9d17173dcc99237922c708322a281228b0b4a9c9dbb6f887c3c",
+        "span": [
+          0,
+          19
+        ],
+        "text_sha256": "262ebef964f70aae7e76bbf6e4857273bdd953b05252f525ef46ec1366506058"
+      }
+    },
+    {
+      "review_id": "47-02",
+      "paper_id": "https://openalex.org/W2606916050",
+      "method_id": "m0003",
+      "predicate": "MENTIONS_METHOD",
+      "scope": "bankruptcy prediction comparator discussion",
+      "status": "unassessed"
+    },
+    {
+      "review_id": "47-03",
+      "paper_id": "https://openalex.org/W2606916050",
+      "method_id": "m0004",
+      "predicate": "USES_METHOD",
+      "scope": "one year ahead bankruptcy prediction",
+      "status": "unassessed"
+    },
+    {
+      "review_id": "47-04",
+      "paper_id": "https://openalex.org/W2020786104",
+      "method_id": "m0002",
+      "predicate": "USES_METHOD",
+      "scope": "kernel ridge regression hyperparameter selection",
+      "status": "unassessed"
+    },
+    {
+      "review_id": "47-05",
+      "paper_id": "https://openalex.org/W2020786104",
+      "method_id": "m0005",
+      "predicate": "USES_METHOD",
+      "scope": "functional derivative projection",
+      "status": "unassessed"
+    },
+    {
+      "review_id": "47-06",
+      "paper_id": "https://openalex.org/W4205539948",
+      "method_id": "m0004",
+      "predicate": "MENTIONS_METHOD",
+      "scope": "cross sectional stock return results",
+      "status": "unassessed"
+    }
+  ]
+}

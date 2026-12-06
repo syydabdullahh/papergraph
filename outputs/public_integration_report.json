@@ -1,0 +1,143 @@
+{
+  "preprocessing": {
+    "record_counts": {
+      "raw": 100,
+      "cleaned": 100,
+      "duplicate_paper_records_merged": 0,
+      "rejected": 0
+    },
+    "validation": {
+      "status": "passed",
+      "records_checked": 100,
+      "records_passed": 100,
+      "records_failed": 0,
+      "rejected_records": []
+    }
+  },
+  "byte_identical_artifacts": {
+    "data/cleaned_papers.json": "a05fc99d215da1b3dc88de9fa44126fe1cb87836b15e91f32dcea976f556825a",
+    "outputs/preprocessing_report.json": "ddd04d2c08db43df9dfc384e041964cfc5da3c9c9c73185efce1e5698c038d0d",
+    "outputs/knowledge_graph.json": "fd6c7f023864b105085ff9fa0db18ad2462bb2fec2d5cd6132d6cd6d0e37115f",
+    "outputs/knowledge_graph_enriched.json": "1fdc3feafd9097986426e60e14288b354bcd42c3f91fac3a57d4744857878797",
+    "outputs/method_integration_report.json": "d5f2f04523d58fcf34f85b8e7cc2fa8908ae2fec85e27c8a329b883cd5dadbad",
+    "outputs/method_evidence_candidates.json": "86792ada791feda91ac6b8cee85e923182668133152bfc9f38e49d9bf67abdfe",
+    "outputs/method_evidence_report.json": "ae4e9c4db6a271a177cf4ad08334ec3c06e2a05310036a504c2455d7b64f9764",
+    "outputs/query_results.json": "2f0f84c15fd016999b904d2b96751d998457c8a8b2c0bc73ddee70794b1e99e3"
+  },
+  "baseline": {
+    "nodes": 10596,
+    "edges": 23033,
+    "evidence_records": 13268,
+    "work_roles": {
+      "collected_article": 100,
+      "external_stub": 8576
+    },
+    "citations": {
+      "internal": 38,
+      "external": 9529
+    }
+  },
+  "enriched": {
+    "nodes": 10600,
+    "edges": 23038,
+    "evidence_records": 13273,
+    "work_roles": {
+      "collected_article": 100,
+      "external_stub": 8576
+    },
+    "citations": {
+      "internal": 38,
+      "external": 9529
+    }
+  },
+  "methods": {
+    "vocabulary_release": "0.3.0",
+    "approved_nodes": 4,
+    "approved_relationships": {
+      "DESCRIBES_METHOD": 1,
+      "MENTIONS_METHOD": 0,
+      "USES_METHOD": 0
+    },
+    "papers_with_verified_use": 0
+  },
+  "reasoning": {
+    "proofs_by_rule": {
+      "R1": 2,
+      "R2": 2,
+      "R3": 3,
+      "R4": 9,
+      "R5": 1,
+      "R6": 81,
+      "R7": 8,
+      "R8": 1,
+      "R9": 9
+    },
+    "total_proofs_verified": 116
+  },
+  "queries": {
+    "queries_implemented": 13,
+    "demonstrations_run": 15,
+    "witness_paths_verified": 84,
+    "query_inference_proofs_verified": 69
+  },
+  "api": {
+    "demonstrations_compared": 15,
+    "profile_graph_and_export_agree": true,
+    "public_content": {
+      "profiles_checked": 100,
+      "abstract_status_counts": {
+        "withheld": 84,
+        "unavailable": 16
+      },
+      "withheld_relationships_refused_in_inspection_and_exports": 5
+    },
+    "analytics_and_evidence_agree": true,
+    "stale_authority_status": {
+      "/api/analytics": 409,
+      "/api/profile": 409,
+      "/api/query": 409,
+      "/api/export": 409
+    },
+    "shutdown_completed": true
+  },
+  "startup": {
+    "missing_enrichment_report_refused": true,
+    "malformed_enrichment_report_refused": true
+  },
+  "independent_witness_check": {
+    "classes": 14,
+    "is_a_edges": 13,
+    "instance_of_edges": 10586,
+    "acyclic": true,
+    "query_paths": 84,
+    "query_proofs": 69,
+    "query_proof_premises": 144,
+    "reasoning_proofs_by_rule": {
+      "R1": 2,
+      "R2": 2,
+      "R3": 3,
+      "R4": 9,
+      "R5": 1,
+      "R6": 81,
+      "R7": 8,
+      "R8": 1,
+      "R9": 9
+    },
+    "reasoning_proof_premises": 182
+  },
+  "approved_method_evidence": [
+    {
+      "review_id": "47-01",
+      "paper_id": "https://openalex.org/W2606916050",
+      "predicate": "DESCRIBES_METHOD",
+      "method": [
+        "method",
+        "m0003"
+      ],
+      "source_type": "keyword",
+      "version": "a05fc99d215da1b3dc88de9fa44126fe1cb87836b15e91f32dcea976f556825a",
+      "locator": "chars:0:19",
+      "vocabulary_release": "0.3.0"
+    }
+  ]
+}

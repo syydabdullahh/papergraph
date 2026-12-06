@@ -1,0 +1,139 @@
+{
+  "version": "0.3.0",
+  "entries": [
+    {
+      "id": "m0001",
+      "preferred_label": "k-means clustering",
+      "definition": "A clustering procedure that assigns observations to k clusters and updates the cluster means.",
+      "aliases": [
+        "k-means",
+        "k means",
+        "kmeans",
+        "k-means algorithm"
+      ],
+      "ambiguous_terms": [
+        "clustering",
+        "centroid-based clustering"
+      ],
+      "include": "Explicit k-means terminology with context identifying the procedure.",
+      "exclude": "Generic clustering, k-medoids and separately specified variants whose equivalence has not been reviewed.",
+      "approval_status": "proposed"
+    },
+    {
+      "id": "m0002",
+      "preferred_label": "k-fold cross-validation",
+      "definition": "Evaluation that partitions data into k folds and rotates the held-out fold.",
+      "aliases": [
+        "k fold cross validation",
+        "k-fold CV",
+        "k fold CV"
+      ],
+      "ambiguous_terms": [
+        "cross-validation",
+        "cross validation",
+        "CV"
+      ],
+      "include": "Explicit k-fold cross-validation or an identified fold count used in this procedure.",
+      "exclude": "Generic cross-validation, an unspecified CV abbreviation, and a single train/test split.",
+      "approval_status": "approved",
+      "approval": {
+        "review_id": "47-vocabulary-m0002",
+        "reviewer": "Syed Abdullah Bin Masood",
+        "reviewer_role": "project_owner",
+        "review_date": "2026-12-03",
+        "approval_basis": "Explicit project-owner approval in the Step 47 completion request.",
+        "vocabulary_release": "0.3.0",
+        "content_sha256": "ef9a1a1ce78b93cbb4f748eeb9ce3adff26839b09d3f26223392308ed70d19ac",
+        "reference": "Project owner's explicit Step 47 approval of the four associated methods.",
+        "rationale": "The project owner approved k-fold cross-validation among the four methods associated with 47-01 through 47-06."
+      }
+    },
+    {
+      "id": "m0003",
+      "preferred_label": "Logistic regression",
+      "definition": "For a binary outcome, logistic regression uses the logit link to map the outcome probability to the linear predictor. Its inverse, the logistic function, maps the linear predictor to a probability.",
+      "aliases": [
+        "logit regression",
+        "logistic regression model",
+        "logistic regression models"
+      ],
+      "ambiguous_terms": [
+        "regression",
+        "LR",
+        "logit"
+      ],
+      "include": "A logistic regression model identified by its full name or equivalent unambiguous wording.",
+      "exclude": "General regression, linear regression, and the abbreviation LR without resolving context.",
+      "approval_status": "approved",
+      "approval": {
+        "review_id": "47-vocabulary-m0003",
+        "reviewer": "Syed Abdullah Bin Masood",
+        "reviewer_role": "project_owner",
+        "review_date": "2026-12-03",
+        "approval_basis": "Explicit project-owner approval in the Step 47 completion request.",
+        "vocabulary_release": "0.3.0",
+        "content_sha256": "7b41d2e14f17580a98b8d5027ce2378c1a26026f38717a7e4bc9038a0af17100",
+        "reference": "Project owner's explicit Step 47 approval of the four associated methods.",
+        "rationale": "The project owner approved the logistic regression entry and requested that the release distinguish the logit link and the inverse logistic function."
+      }
+    },
+    {
+      "id": "m0004",
+      "preferred_label": "Random forest",
+      "definition": "An ensemble of randomized decision trees whose predictions are aggregated.",
+      "aliases": [
+        "random forests",
+        "random forest model",
+        "random forest models"
+      ],
+      "ambiguous_terms": [
+        "RF",
+        "tree ensemble"
+      ],
+      "include": "Explicit random forest identification, including classification or regression.",
+      "exclude": "Unspecified tree ensembles, bagging alone, boosting, or RF without resolving context.",
+      "approval_status": "approved",
+      "approval": {
+        "review_id": "47-vocabulary-m0004",
+        "reviewer": "Syed Abdullah Bin Masood",
+        "reviewer_role": "project_owner",
+        "review_date": "2026-12-03",
+        "approval_basis": "Explicit project-owner approval in the Step 47 completion request.",
+        "vocabulary_release": "0.3.0",
+        "content_sha256": "f922906087ad72988d78b2d518bbe832cae9f6a587bd61a7ce39e5337477be2b",
+        "reference": "Project owner's explicit Step 47 approval of the four associated methods.",
+        "rationale": "The project owner approved Random forest among the four methods associated with 47-01 through 47-06."
+      }
+    },
+    {
+      "id": "m0005",
+      "preferred_label": "Principal component analysis",
+      "definition": "A linear projection onto directions of greatest variance in the data.",
+      "aliases": [
+        "principal components analysis"
+      ],
+      "ambiguous_terms": [
+        "PCA",
+        "dimensionality reduction"
+      ],
+      "include": "Specifically identified principal component analysis used for projection or feature construction.",
+      "exclude": "Generic projection, kernel PCA as a separate variant, and unresolved uses of PCA.",
+      "approval_status": "approved",
+      "approval": {
+        "review_id": "47-vocabulary-m0005",
+        "reviewer": "Syed Abdullah Bin Masood",
+        "reviewer_role": "project_owner",
+        "review_date": "2026-12-03",
+        "approval_basis": "Explicit project-owner approval in the Step 47 completion request.",
+        "vocabulary_release": "0.3.0",
+        "content_sha256": "0d41dd0916aeef8f47a2ca070d061f70c093c5cc4cbadf14af1ca69124dc56ef",
+        "reference": "Project owner's explicit Step 47 approval of the four associated methods.",
+        "rationale": "The project owner approved Principal component analysis among the four methods associated with 47-01 through 47-06."
+      }
+    }
+  ],
+  "public_release": {
+    "distribution": "public_derivative",
+    "historical_vocabulary_sha256": "5cad39257bc6fbc8fc06bf2e84a32a01cbce81d3d8e60ba10dfce02026c5b905"
+  }
+}

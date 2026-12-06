@@ -1,0 +1,140 @@
+{
+  "format_version": 1,
+  "origin": "human_review",
+  "approval": {
+    "reviewer": "Syed Abdullah Bin Masood",
+    "reviewer_role": "project_owner",
+    "review_date": "2026-12-03",
+    "approval_basis": "Explicit project-owner approval in the Step 47 completion request.",
+    "scope": "The owner approved evidence records 47-01 through 47-06 and the four associated methods and directed the logistic regression terminology correction before activation. This records project-owner authorization only.",
+    "review_ids": [
+      "47-01",
+      "47-02",
+      "47-03",
+      "47-04",
+      "47-05",
+      "47-06"
+    ],
+    "method_ids": [
+      "m0002",
+      "m0003",
+      "m0004",
+      "m0005"
+    ],
+    "vocabulary_release": "0.3.0",
+    "prepared_queue": {
+      "path": "outputs/method_approval_queue.json",
+      "sha256": "532389244d137aeaae43d778de78135a8803cbf9b68814389f30b67a8084c9ca",
+      "public_derivative_sha256": "72dfa86f0bc5af7ce5e15de032ccc6a3054b10f0cfecb40c833614147bc41c08"
+    }
+  },
+  "records": [
+    {
+      "doi": "https://doi.org/10.1016/j.eswa.2017.04.006",
+      "method_id": "m0003",
+      "paper_id": "https://openalex.org/W2606916050",
+      "paper_title": "Machine learning models and bankruptcy prediction",
+      "predicate": "DESCRIBES_METHOD",
+      "rationale": "The project owner explicitly approved 47-01 as queued. Project evidence verification: The exact normalized keyword is connected to this work in the baseline. The proposed edge starts at the linked keyword node. The visible publisher keyword list does not list this term.",
+      "review_date": "2026-12-03",
+      "review_id": "47-01",
+      "reviewer": "Syed Abdullah Bin Masood",
+      "scope": "bankruptcy prediction keyword mapping",
+      "source": {
+        "kind": "keyword",
+        "path": "data/cleaned_papers.json",
+        "pointer": "/30/keywords/18/name",
+        "snapshot_sha256": "a05fc99d215da1b3dc88de9fa44126fe1cb87836b15e91f32dcea976f556825a",
+        "text_sha256": "262ebef964f70aae7e76bbf6e4857273bdd953b05252f525ef46ec1366506058",
+        "span": [
+          0,
+          19
+        ]
+      },
+      "status": "accepted",
+      "subject": "https://openalex.org/keywords/logistic-regression",
+      "verification_note": "The exact normalized keyword is connected to this work in the baseline. The proposed edge starts at the linked keyword node. The visible publisher keyword list does not list this term.",
+      "vocabulary_release": "0.3.0",
+      "reviewer_role": "project_owner",
+      "approval_basis": "Explicit project-owner approval in the Step 47 completion request.",
+      "vocabulary_content_sha256": "7b41d2e14f17580a98b8d5027ce2378c1a26026f38717a7e4bc9038a0af17100"
+    }
+  ],
+  "public_release": {
+    "distribution": "public_derivative",
+    "historical_queue_sha256": "532389244d137aeaae43d778de78135a8803cbf9b68814389f30b67a8084c9ca",
+    "historical_review_ledger_sha256": "8f409968e02ff56989cd0b85cf67827e0c4e195028495e4dc87e1f7197b8f786",
+    "historical_vocabulary_sha256": "5cad39257bc6fbc8fc06bf2e84a32a01cbce81d3d8e60ba10dfce02026c5b905",
+    "historical_external_registry_sha256": "7b4fd8f1d74cdbb6e3fcd0c81fcc4dfa469f1e01830db0e4755f9835b8df128e",
+    "active_review_ids": [
+      "47-01"
+    ],
+    "withheld_reviews": [
+      {
+        "review_id": "47-02",
+        "paper_id": "https://openalex.org/W2606916050",
+        "method_id": "m0003",
+        "predicate": "MENTIONS_METHOD",
+        "scope": "bankruptcy prediction comparator discussion",
+        "reviewer": "Syed Abdullah Bin Masood",
+        "review_date": "2026-12-03",
+        "historical_status": "accepted",
+        "public_status": "withheld_for_redistribution",
+        "reference": "https://www.sciencedirect.com/science/article/pii/S0957417417302415",
+        "document_version": "Publisher version of record (public abstract)"
+      },
+      {
+        "review_id": "47-03",
+        "paper_id": "https://openalex.org/W2606916050",
+        "method_id": "m0004",
+        "predicate": "USES_METHOD",
+        "scope": "one year ahead bankruptcy prediction",
+        "reviewer": "Syed Abdullah Bin Masood",
+        "review_date": "2026-12-03",
+        "historical_status": "accepted",
+        "public_status": "withheld_for_redistribution",
+        "reference": "https://www.sciencedirect.com/science/article/pii/S0957417417302415",
+        "document_version": "Publisher version of record (public abstract)"
+      },
+      {
+        "review_id": "47-04",
+        "paper_id": "https://openalex.org/W2020786104",
+        "method_id": "m0002",
+        "predicate": "USES_METHOD",
+        "scope": "kernel ridge regression hyperparameter selection",
+        "reviewer": "Syed Abdullah Bin Masood",
+        "review_date": "2026-12-03",
+        "historical_status": "accepted",
+        "public_status": "withheld_for_redistribution",
+        "reference": "https://arxiv.org/pdf/1112.5441v1",
+        "document_version": "arXiv:1112.5441v1 (preprint)"
+      },
+      {
+        "review_id": "47-05",
+        "paper_id": "https://openalex.org/W2020786104",
+        "method_id": "m0005",
+        "predicate": "USES_METHOD",
+        "scope": "functional derivative projection",
+        "reviewer": "Syed Abdullah Bin Masood",
+        "review_date": "2026-12-03",
+        "historical_status": "accepted",
+        "public_status": "withheld_for_redistribution",
+        "reference": "https://arxiv.org/pdf/1112.5441v1",
+        "document_version": "arXiv:1112.5441v1 (preprint)"
+      },
+      {
+        "review_id": "47-06",
+        "paper_id": "https://openalex.org/W4205539948",
+        "method_id": "m0004",
+        "predicate": "MENTIONS_METHOD",
+        "scope": "cross sectional stock return results",
+        "reviewer": "Syed Abdullah Bin Masood",
+        "review_date": "2026-12-03",
+        "historical_status": "accepted",
+        "public_status": "withheld_for_redistribution",
+        "reference": "https://academic.oup.com/rfs/article/33/5/2223/5758276",
+        "document_version": "Publisher version of record (2020, public excerpt)"
+      }
+    ]
+  }
+}

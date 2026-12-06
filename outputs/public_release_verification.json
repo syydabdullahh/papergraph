@@ -1,0 +1,327 @@
+{
+  "release": "metadata-first public derivative",
+  "developer_and_project_owner": "Syed Abdullah Bin Masood",
+  "snapshot": {
+    "collected_papers": 100,
+    "abstracts_withheld": 84,
+    "abstracts_originally_unavailable": 16,
+    "exact_excerpts_withheld": 5,
+    "public_exact_excerpts": 0
+  },
+  "baseline": {
+    "nodes": 10596,
+    "edges": 23033,
+    "evidence_records": 13268,
+    "work_roles": {
+      "collected_article": 100,
+      "external_stub": 8576
+    },
+    "citations": {
+      "internal": 38,
+      "external": 9529
+    }
+  },
+  "enriched": {
+    "nodes": 10600,
+    "edges": 23038,
+    "evidence_records": 13273,
+    "work_roles": {
+      "collected_article": 100,
+      "external_stub": 8576
+    },
+    "citations": {
+      "internal": 38,
+      "external": 9529
+    }
+  },
+  "method_evidence": {
+    "vocabulary_release": "0.3.0",
+    "approved_nodes": 4,
+    "approved_relationships": {
+      "DESCRIBES_METHOD": 1,
+      "MENTIONS_METHOD": 0,
+      "USES_METHOD": 0
+    },
+    "papers_with_verified_use": 0
+  },
+  "reasoning": {
+    "proofs_by_rule": {
+      "R1": 2,
+      "R2": 2,
+      "R3": 3,
+      "R4": 9,
+      "R5": 1,
+      "R6": 81,
+      "R7": 8,
+      "R8": 1,
+      "R9": 9
+    },
+    "total_proofs_verified": 116
+  },
+  "queries": {
+    "queries_implemented": 13,
+    "demonstrations_run": 15,
+    "witness_paths_verified": 84,
+    "query_inference_proofs_verified": 69
+  },
+  "demonstration_result_counts": [
+    {
+      "query": "Q1",
+      "scenario": "business_field",
+      "historical_results": 8,
+      "public_results": 8
+    },
+    {
+      "query": "Q2",
+      "scenario": "author_affiliation",
+      "historical_results": 1,
+      "public_results": 1
+    },
+    {
+      "query": "Q3",
+      "scenario": "bankruptcy_topic_institutions",
+      "historical_results": 7,
+      "public_results": 7
+    },
+    {
+      "query": "Q4",
+      "scenario": "journal_coauthors",
+      "historical_results": 2,
+      "public_results": 2
+    },
+    {
+      "query": "Q5",
+      "scenario": "common_external_references",
+      "historical_results": 12,
+      "public_results": 12
+    },
+    {
+      "query": "Q6",
+      "scenario": "medical_education_citations",
+      "historical_results": 21,
+      "public_results": 21
+    },
+    {
+      "query": "Q7",
+      "scenario": "primary_journal_topics",
+      "historical_results": 3,
+      "public_results": 3
+    },
+    {
+      "query": "Q8",
+      "scenario": "collected_work_membership",
+      "historical_results": 8,
+      "public_results": 8
+    },
+    {
+      "query": "Q9",
+      "scenario": "shared_machine_learning_keyword",
+      "historical_results": 8,
+      "public_results": 8
+    },
+    {
+      "query": "Q10",
+      "scenario": "random_forest_credited_authors",
+      "historical_results": 3,
+      "public_results": 0
+    },
+    {
+      "query": "Q11",
+      "scenario": "pca_materials_science_institutions",
+      "historical_results": 8,
+      "public_results": 0
+    },
+    {
+      "query": "Q12",
+      "scenario": "author_affiliation_and_random_forest",
+      "historical_results": 1,
+      "public_results": 0
+    },
+    {
+      "query": "Q13",
+      "scenario": "logistic_regression_evidence_levels",
+      "historical_results": 3,
+      "public_results": 3
+    },
+    {
+      "query": "Q8",
+      "scenario": "external_work_membership",
+      "historical_results": 4,
+      "public_results": 4
+    },
+    {
+      "query": "Q10",
+      "scenario": "logistic_regression_usage_unknown",
+      "historical_results": 0,
+      "public_results": 0
+    }
+  ],
+  "q13": {
+    "descriptor_supported_paper": "https://openalex.org/W2606916050",
+    "mentions": "unobserved",
+    "usage": "unknown"
+  },
+  "verification": {
+    "deterministic_replay_artifacts": 8,
+    "python_tests_passed": 174,
+    "chromium": "Chrome/158.0.8127.108",
+    "explorer_checks_passed": 122,
+    "library_checks_passed": 54,
+    "interaction_audit": {
+      "controls_passed_after_retests": 578,
+      "control_context_checks_passed_after_retests": 1832,
+      "initial_failed_observations_retested_successfully": 18,
+      "remote_site_loading_outside_offline_scope": true
+    },
+    "explorer_external_requests": 0,
+    "public_api": {
+      "profiles_checked": 100,
+      "abstract_status_counts": {
+        "withheld": 84,
+        "unavailable": 16
+      },
+      "withheld_relationships_refused_in_inspection_and_exports": 5
+    },
+    "privacy_scan": {
+      "files_scanned": 91,
+      "api_responses_scanned": 141,
+      "withheld_abstracts_checked": 84,
+      "exact_excerpts_checked": 5,
+      "matches": {}
+    },
+    "font_metadata_scan": {
+      "woff2_name_records_checked": 90,
+      "encoded_tables": 19,
+      "additional_metadata": false,
+      "private_block": false,
+      "matches": 0
+    },
+    "supplemental_scan": {
+      "credential_literal_findings": [],
+      "environment_filenames": [],
+      "broken_documentation_links": []
+    }
+  },
+  "release_notes": {
+    "historical_approval_reference": "data/method_review_ledger.json#/public_release",
+    "pipeline_and_api_report": "outputs/public_integration_report.json",
+    "project_code_license": "MIT",
+    "withheld_text_redistribution_rights": "Unresolved",
+    "published_or_deployed": false,
+    "project_code_license_file": "LICENSE",
+    "third_party_notices": "THIRD_PARTY_NOTICES.md",
+    "footer_verification_report": "outputs/footer-verification/footer-verification.json"
+  },
+  "sha256_scope": "Exact GitHub publication set, excluding this manifest from its own checksum list.",
+  "sha256": {
+    ".gitattributes": "9215b5deb48ae232326b504e7bd318836a3c819dac5bef89d2059a4c8ba5dcbe",
+    ".gitignore": "42337c68a04937555e702509e5645371617a48c61becef15b76f2947042504db",
+    "LICENSE": "bd65bdffe7099dd4010d47e832868e81fded971228725fcc61fd136c58e4616c",
+    "README.md": "e8e3c36bedde398186ff36561781a255d89b8087ce03c3873f9b58c5ffacb100",
+    "THIRD_PARTY_NOTICES.md": "92bd23bcddeabc15854db11b0f2645f64b440dab841438b7d2fb11f2a9b711ac",
+    "data/cleaned_papers.json": "a05fc99d215da1b3dc88de9fa44126fe1cb87836b15e91f32dcea976f556825a",
+    "data/external_method_evidence.json": "3cade36d27596b2b674c35dc7c832feebc9f118ea6cc5f37440eca2d46db00c9",
+    "data/method_review_ledger.json": "fc6f9c06ce5398e35f08b28289e4f788111d824fb25328f272eb02f06d562e93",
+    "data/raw_papers.json": "4227e502751cfa10ecc3b16aa96586ce327c01d08ec1e405f2b36f9925b07dd4",
+    "data/research_method_vocabulary.json": "0c0e986fd95e621529e6fb15f3c23e3e0474151713bab1a5f9b6bc9c79f4b787",
+    "data/research_method_vocabulary_v0.2.0.json": "47aed01d8c62135171f927462e80dcaa92fb6768bbfe5c13ea474e4ed9082140",
+    "docs/application_architecture.md": "d10d2237799d2db85856702f5786777b1f9e33c76d7ce1110368e832837a4431",
+    "docs/demo_checklist.md": "718c6e6d0cfefacc9616c8bf08cbafed1ae6be913116daf955b6f98b0581a71e",
+    "docs/final_quality_assurance.md": "92763c5ada8d4f0986407faf10e4e3241393d99db29b534c06a0b126fecb848c",
+    "docs/graph_explorer.md": "07cfd4578fb23532ceca8763f5ab60124394aa394f680f5339935261a0e18daf",
+    "docs/knowledge_graph_schema.md": "020ef4893b2eb6c0a49667f3eb38da194d6186db8c689f11946db916c9cacfcd",
+    "docs/method_evidence_queue.md": "07feb22bee2ff3f7029cd6311ff833d892275f29345e321690f4393198551f57",
+    "docs/method_evidence_review.md": "93b45ed78a6d2dfcc1869357f6cd42f3246492b1a618a304c1f0aa60169ef80a",
+    "docs/performance_report.md": "0826bd0b32df1dfc004192034ac7550cec22eabfe95947dc0b934fb3bbeadedb",
+    "docs/query_engine.md": "4e41d4c4e938cc647a2e8bdaee69ab2f09ab69db275a1c5a955429c59cfb74d4",
+    "docs/research_library.md": "f6d5ec0f4b7d65cd5b14c82911dff8790c7f7df3bd648e3089ad62feeb3ce779",
+    "docs/system_integration.md": "77a966f210e2b2c3456bbeb0ac8cdcf9237915fef092cd200a97e7764f589346",
+    "outputs/footer-verification/footer-verification.json": "6f02965f5acf264bc66b2e05b775bb3df2acf4749cd1bbf7c28ed9dbfa495e36",
+    "outputs/graph_build_report.json": "a41f1fc385369e08e97f84babefe7095505b2421fe9e9a76b9e1d673fcdd8199",
+    "outputs/knowledge_graph.json": "fd6c7f023864b105085ff9fa0db18ad2462bb2fec2d5cd6132d6cd6d0e37115f",
+    "outputs/knowledge_graph_enriched.json": "1fdc3feafd9097986426e60e14288b354bcd42c3f91fac3a57d4744857878797",
+    "outputs/method_approval_queue.json": "72dfa86f0bc5af7ce5e15de032ccc6a3054b10f0cfecb40c833614147bc41c08",
+    "outputs/method_evidence_candidates.json": "86792ada791feda91ac6b8cee85e923182668133152bfc9f38e49d9bf67abdfe",
+    "outputs/method_evidence_report.json": "ae4e9c4db6a271a177cf4ad08334ec3c06e2a05310036a504c2455d7b64f9764",
+    "outputs/method_integration_report.json": "d5f2f04523d58fcf34f85b8e7cc2fa8908ae2fec85e27c8a329b883cd5dadbad",
+    "outputs/preprocessing_report.json": "ddd04d2c08db43df9dfc384e041964cfc5da3c9c9c73185efce1e5698c038d0d",
+    "outputs/public_integration_report.json": "eea3e7081d84c191d9f851058794aac6fe9f833f38a6669d161092532b7e2cab",
+    "outputs/query_results.json": "2f0f84c15fd016999b904d2b96751d998457c8a8b2c0bc73ddee70794b1e99e3",
+    "outputs/query_validation_report.json": "fb42961458dcaa7f13c851ca064c699e6706b8ec9c23460e5acb9d7862381d1d",
+    "outputs/reasoning_report.json": "f3c96b9d97e46a7c7e2d4c5db31b353b3a8f2de1784b50fe2afc066e80cbf137",
+    "requirements.txt": "0bd9d1548efbe5fa525622700f7e8f661ca85ba95cf0d51cc1b5001f625344f4",
+    "src/benchmark_system.py": "f998d874462e4a03701baf92efaf9a2fe6f11a8762272940335c199f376d9ab4",
+    "src/build_graph.py": "83830c29e7d1222dded5c9c8973e61c394e2d48c4f69999c9165b720932b77dd",
+    "src/collect_data.py": "b9c866ac3403641d936e4f912db0d50996e71c175b56a50dd7e5ccb83647886c",
+    "src/graph_explorer.py": "aac3e34d6964f88d9345532be6297e024106951d61474c3b7d45875a3a8b1045",
+    "src/graph_schema.py": "44d85ddbf6c6841eabfde6dbf663ab32b500ccfeaa4a99ae805ffd8e2cc3e507",
+    "src/inspect_data.py": "598dbd73627dd06e03f23f9fc3952f745c5e934f1d0e74fc9a7efd8ae001ff9c",
+    "src/knowledge_graph.py": "81e0315b66ccd3cf8c1e0e63a7a324abf3cc2295b08aab6672f5a2ab2752de21",
+    "src/method_evidence.py": "d60f158fa0e7e9f75bad4a3db311339894190e599774aa444436c659a6b6eb4c",
+    "src/method_integration.py": "5fcf2cd7996ded4253b262515be272efb5eba1380ee27e5dfaa77be229f18209",
+    "src/preprocess_data.py": "2a971dc1d02ed8654375a69a427654eb2ffd979f6bcadda3181ceeb9712bc011",
+    "src/query_engine.py": "ea88ec3d69a282a90c73e0dafd74e1ad46b47c0424ae1c8d1abd1534ae884dec",
+    "src/reasoning_engine.py": "03a8a904e57008a60b3f8e6b55f65e6f3b9bfd5de934df0e6655c46734efe7ec",
+    "src/research_discovery.py": "15f713f6440e03807508b063821ed0c3dbcd7d5c4551282f1c8b276fbd3074af",
+    "src/research_library.py": "d6731142d4d1fc2c34596cf8b6e164be6cc22081f5436fc785d179c200f59fc2",
+    "src/run_explorer.py": "f73cfc9d88c6c35342b1af8eec2808047517e5a34808b2a3d3393725705a362c",
+    "src/run_queries.py": "9b29ddb9281ca7442684fa4a445da444390b238eb9bbc2feabc2931e0abdd240",
+    "src/run_reasoning.py": "5208610200bbc855e8223e7a5136c6a1f6fd4200dbeb3ee23dbe5d8a74c13c6e",
+    "src/test_api.py": "1d7dd1aa78286f4762183c51c09651450b60a05f01518326204f3f29cd2fc971",
+    "src/verify_integration.py": "1048ba1cadede893462688b3562d64ca042686f8763b8f291a213082a383f086",
+    "tests/test_approved_method_integration.py": "c74c3c860096b591dca88f6b13347d9276d6a9f0fde9a22a58816462f0c11f36",
+    "tests/test_graph_explorer.py": "771e9988e6cc6dc14e68e843a0251e67ee62f64f06441a8eedea1a74093d946b",
+    "tests/test_knowledge_graph.py": "b95b39274a2509ed6e782dfe2987f0b68230ea33414163d89f32a22c7906c205",
+    "tests/test_method_evidence.py": "f6ccd5707c35a250cf707ca7b11b141dc4414fdc6963dc133c997b932bec646d",
+    "tests/test_preprocess_data.py": "644d5584ce0b87fc1c277dac650c019eee60fa6ddc285808e31eec112258b45b",
+    "tests/test_query_engine.py": "13946810c539e4e0148971d839ad7cea116c3a7e10e4e92975d67f7d5141bee4",
+    "tests/test_reasoning_engine.py": "0c998fbd8ddbda69a9b5d3818281acce7c65b3b4e6e574fb241dde558489d68a",
+    "tests/test_system_integration.py": "aed6836dff3349f590ddeea1a1317ea2608d14b2b397aa7ee47df2005a5867ae",
+    "tests/verify_explorer_browser.mjs": "f9c0b28a6db35850ec2fb312ac23529eb9cfec41e11d5bd84aba8dbcbcd47bfe",
+    "tests/verify_interactive_audit.mjs": "cc03b08ea388c65fd3ed8cc599066ad7dd21d4dcecabba6ba2859af1313edb3e",
+    "tests/verify_research_library.mjs": "28b87f98b6ccbe20fade6aa00668cefc083dc94fd060bd3e365464aebe0dd061",
+    "web/explorer/analytics.js": "9107ae6c1c1fdbf2f37827f9ed22e89c726ae79d790169634c7d2e7e062600a5",
+    "web/explorer/app.js": "ce37f3bbefb45b82186d56dc5581ce2ef9d88c674446949ca788b2ecb91d3e53",
+    "web/explorer/appearance.js": "21e6f22bebcb21c294fb7a8cfa12e3d3b884b391eb23c88a5f3881bfab682c6d",
+    "web/explorer/components.js": "01509d5ebb4b23edba6057b101f7fadd9c4b465f8096ebea5a6773bcdfcc584c",
+    "web/explorer/design.css": "8d4a2df68693c27e2a64c29cfacdadc7a4aed0283a61a805ea069b6fc0fe5d60",
+    "web/explorer/evidence.js": "f3c6d1b0faeeb97420eaf084d764d759c8bc131208f7cda3aa2c297794e8d367",
+    "web/explorer/exports.js": "a600a104e7e470a137864b4f7c6444deba7b3d8559053f2b14befb5d4b1f92e4",
+    "web/explorer/graph-layout.js": "da8f4b68550c7a06206f1604db0076baad44a7f79f7523c96fced647215b48ac",
+    "web/explorer/graph.js": "841e5caccaa237c4cbbe90dd753b3d5e59a0a37b49cf4115f369fa55c1b62a57",
+    "web/explorer/home.css": "a715aef24eca2e5413fb4e8db9462a13457772c3dd200207ee074001dc672025",
+    "web/explorer/home.js": "9e548e8507681344b3529f10eef4d76fcbe7825505d28190730904e5f711b69e",
+    "web/explorer/index.html": "948c765a2ac4c430f63c7a92ee4e40cb252a665e6fb053542ce37396f80a1a97",
+    "web/explorer/inspector.js": "05bc406258a6e3d3449c35efa32f175bcd95db936a5a15ab711864e5a84184fc",
+    "web/explorer/library.css": "cfa9810fa74a6fdacef228c8ca8db08dfba926f9e8b174d3e049927e4d7ff262",
+    "web/explorer/library.js": "0e99b86e9fc2b3d7e4412f10e9c30334fd9fd9b0f84f0668d9472569254a972c",
+    "web/explorer/links.js": "3b63d08462b66a93012d8d122b84e01e9b16b7c068dca6a0266168fe29ae21e0",
+    "web/explorer/pages/graph.html": "1d1e596d79fd03967b7b0b50fcb4442a27bd9fc0aad8ba4634832ea3d930a7ef",
+    "web/explorer/pages/home.html": "de3505ce6d736d298a0d8526533bba7cdac01488b9d9e2438593770e8985552f",
+    "web/explorer/pages/research.html": "1cf17b2dfa6cf1901c634f84636d4577aac08da178f6552dec7aa718f6878e80",
+    "web/explorer/paper.js": "91771240d2c1029f966e26591ecc0fec1542516bb1e10875756e9ace53c384f6",
+    "web/explorer/research.css": "d4579bba2de6776430cbbcdba363b23236c4a025b8e193d89bb0f4a5350b0f91",
+    "web/explorer/research.js": "28f8af4d220709ebeaadbfc149726b0692206f554f4a7249854667c7ed916398",
+    "web/explorer/search.js": "a72111f1f8534b43ae2f73ed11ca3059f606863ce688bc60d03ea2c1d8357b48",
+    "web/explorer/shell.css": "0650bc6403db380dcd00625fcb0cdd622f0125e403e94ea68b11291d71a952bf",
+    "web/explorer/shell.js": "3a4abbfc255b247ad3443c14b16cb9088cc585973b79d9ce0b641679a3f2d545",
+    "web/explorer/ui.css": "5c628c90d4f7ac130c188f83ed1a1962087330e39d3f971d5387393e26636720",
+    "web/explorer/vendor/cytoscape-3.33.1.min.js": "f55947f3daa3bae53209d4b885c195c157f595c225e508a6b382598d9452d6e2",
+    "web/explorer/vendor/cytoscape-LICENSE.txt": "3147d77b2eaf322172b5c7c949897726d821a53260f8e7be640e27f9abd7fd55",
+    "web/explorer/vendor/inter-4.1.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+    "web/explorer/vendor/inter-OFL.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+  },
+  "verification_scope": "Recorded public snapshot pipeline, API, privacy, and browser checks. The checksum list below covers the current GitHub publication set.",
+  "publication_set": {
+    "file_count": 97,
+    "checksummed_file_count": 96,
+    "local_only_files": [
+      "outputs/footer-verification/footer-desktop-dark.png",
+      "outputs/footer-verification/footer-desktop-light.png",
+      "outputs/footer-verification/footer-mobile-dark.png",
+      "outputs/footer-verification/footer-mobile-light.png",
+      "outputs/footer-verification/footer-tablet-dark.png",
+      "outputs/footer-verification/footer-tablet-light.png"
+    ]
+  }
+}

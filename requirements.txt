@@ -1,0 +1,3 @@
+requests
+python-dotenv
+networkx==3.7

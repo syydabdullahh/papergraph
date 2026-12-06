@@ -1,0 +1,98 @@
+  <main id="workspace" class="workspace" tabindex="-1">
+    <aside class="side-panel navigation" id="navigation" aria-label="Graph controls">
+      <div class="tabs" role="group" aria-label="Explorer panels">
+        <button id="explore-tab" class="tab" aria-pressed="true" data-icon="sliders">Explore</button>
+        <button id="queries-tab" class="tab" aria-pressed="false" data-icon="route">Queries</button>
+        <button class="icon-button panel-toggle" id="collapse-filters" title="Hide graph controls" aria-label="Hide graph controls" data-icon="panel-left"></button>
+      </div>
+      <section id="explore" class="panel-body">
+        <section class="panel-section">
+          <h2>Traversal</h2>
+          <p class="control-label" id="depth-label">Depth</p>
+          <div class="depth-control" id="depth" role="group" aria-label="Traversal depth">
+            <button type="button" data-depth="1" aria-pressed="false">1 hop</button>
+            <button type="button" data-depth="2" aria-pressed="true">2 hops</button>
+            <button type="button" data-depth="3" aria-pressed="false">3 hops</button>
+          </div>
+          <label class="control-label" for="direction">Direction</label>
+          <select id="direction"><option value="out">Outgoing links</option><option value="in">Incoming links</option><option value="both">Both directions</option></select>
+        </section>
+        <details class="filter-section" open>
+          <summary><span data-icon="chevron-right"></span><strong>Entity types</strong><small id="kind-count"></small></summary>
+          <div class="filter-inner" id="kinds"></div>
+        </details>
+        <details class="filter-section">
+          <summary><span data-icon="chevron-right"></span><strong>Relationships</strong><small id="predicate-count"></small></summary>
+          <div class="filter-inner" id="predicates"></div>
+        </details>
+      </section>
+      <section id="queries" class="panel-body" hidden>
+        <form id="query-form" class="panel-section">
+          <h2>Research queries</h2>
+          <label for="query-choice" class="sr-only">Query scenario</label>
+          <select id="query-choice"></select>
+          <p id="query-description" class="query-description"></p>
+          <div id="query-fields"></div>
+          <p id="query-error" class="inline-error" role="alert" hidden></p>
+          <button type="submit" class="primary-button wide" data-icon="play">Run query</button>
+        </form>
+        <div id="query-results" class="query-results" aria-live="polite"></div>
+      </section>
+    </aside>
+
+    <section class="canvas-shell" id="canvas-shell" aria-label="Knowledge graph workspace">
+      <div class="canvas-top">
+        <div class="canvas-context">
+          <button class="icon-button surface" id="show-filters" title="Show graph controls" aria-label="Show graph controls" data-icon="panel-left" hidden></button>
+          <div class="canvas-heading"><h1 id="view-name">Knowledge Graph</h1><p id="view-focus"></p></div>
+        </div>
+        <div class="toolbar surface" aria-label="Graph tools">
+          <button class="icon-button" id="relayout" title="Rearrange graph" aria-label="Rearrange graph" data-icon="layout"></button>
+          <label class="sr-only" for="layout">Graph layout</label>
+          <select id="layout" title="Graph layout"><option value="focus">Semantic groups</option><option value="cose">Force-directed</option><option value="breadthfirst">Hierarchy</option><option value="circle">Circular</option></select>
+          <span class="tool-divider"></span>
+          <button class="icon-button" id="labels" title="Labels · Auto" aria-label="Change label visibility" data-icon="label"></button>
+          <button class="icon-button" id="fullscreen" title="Toggle fullscreen" aria-label="Toggle fullscreen" data-icon="fullscreen"></button>
+          <details class="export-menu" id="export-menu">
+            <summary class="icon-button" title="Export graph" aria-label="Export graph" data-icon="download"></summary>
+            <div class="surface menu-items">
+              <button type="button" data-export="png" data-icon="image">PNG · 3× resolution</button>
+              <button type="button" data-export="svg" data-icon="code">SVG vector</button>
+              <button type="button" data-export="json" data-icon="braces">JSON with provenance</button>
+            </div>
+          </details>
+          <button class="icon-button" id="show-inspector" title="Show inspector" aria-label="Show inspector" data-icon="panel-right" hidden></button>
+        </div>
+      </div>
+
+      <div id="graph" class="graph" role="application" aria-label="Interactive knowledge graph" aria-describedby="graph-keys" tabindex="0"></div>
+      <p class="sr-only" id="graph-keys">Use arrow keys to pan, plus or minus to zoom, and F to fit.</p>
+      <div id="graph-tooltip" class="graph-tooltip surface" role="tooltip" hidden></div>
+      <div id="graph-message" class="graph-message surface" role="status">Validating the approved snapshot…</div>
+      <div class="canvas-bottom">
+        <div class="legend surface" id="legend" aria-label="Graph legend"></div>
+        <div class="toolbar surface zoom-tools" aria-label="View controls">
+          <button class="icon-button" id="zoom-out" title="Zoom out" aria-label="Zoom out" data-icon="minus"></button>
+          <output id="zoom-level">100%</output>
+          <button class="icon-button" id="zoom-in" title="Zoom in" aria-label="Zoom in" data-icon="plus"></button>
+          <span class="tool-divider"></span>
+          <button class="icon-button" id="fit" title="Fit graph to view" aria-label="Fit graph to view" data-icon="fit"></button>
+          <button class="icon-button" id="reset" title="Reset workspace" aria-label="Reset workspace" data-icon="reset"></button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side-panel inspector" id="inspector" aria-label="Evidence inspector">
+      <div class="panel-heading">
+        <h2><span data-icon="inspect"></span> Inspector</h2>
+        <button class="icon-button" id="collapse-inspector" title="Hide inspector" aria-label="Hide inspector" data-icon="panel-right"></button>
+      </div>
+      <div id="proof-controls" class="query-evidence-link" hidden></div>
+      <div id="inspect-content" class="panel-body"><p class="muted panel-section">Select an entity or relationship to inspect its evidence.</p></div>
+    </aside>
+  </main>
+
+  <div class="status-bar">
+    <div><span data-icon="graph"></span><span id="visible-counts" aria-live="polite">No graph loaded</span><span id="scope-status"></span></div>
+    <div class="snapshot-details"><span id="coverage"></span><span class="footer-divider"></span><span>OpenAlex snapshot</span></div>
+  </div>

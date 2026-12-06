@@ -1,0 +1,42 @@
+  <main id="main-content" class="home-main" tabindex="-1">
+    <section class="home-intro" aria-labelledby="home-title">
+      <div class="home-lead">
+        <p class="home-kicker">Scholarly discovery and evidence</p>
+        <h1 id="home-title">Explore the scholarly record</h1>
+        <p>Find research papers and trace how authors, institutions, topics, and methods connect. Every recorded relationship leads back to its evidence.</p>
+        <div class="research-actions">
+          <a class="home-browse research-button primary" href="/library">Browse Research Papers <span data-icon="arrow-right"></span></a>
+          <a class="home-action research-button" href="/graph">Open Graph Explorer</a>
+        </div>
+      </div>
+      <section class="home-preview surface" aria-labelledby="preview-title">
+        <header class="preview-head"><div><h2 id="preview-title">Explore a paper’s connections</h2><p id="preview-caption" class="muted"></p></div>
+          <button type="button" id="preview-fit" class="icon-button" title="Fit preview" aria-label="Fit preview" data-icon="fit" disabled></button></header>
+        <div class="preview-field"><div id="preview-graph" class="graph" tabindex="0" aria-label="Interactive publication graph preview"></div>
+          <p id="preview-status" class="preview-status muted" role="status">Loading the graph…</p></div>
+        <footer><p id="preview-selection" class="muted">Select a node or relationship to inspect it.</p><a id="preview-details" class="section-link" hidden></a></footer>
+      </section>
+    </section>
+    <section class="home-snapshot" aria-labelledby="snapshot-title">
+      <div><h2 id="snapshot-title">OpenAlex snapshot</h2><p id="home-snapshot-note" class="muted" role="status">Validating the local collection…</p></div>
+      <dl id="home-snapshot-facts" aria-label="Validated snapshot totals" hidden></dl>
+    </section>
+    <div class="home-lower">
+      <section aria-labelledby="guide-title">
+        <h2 id="guide-title">Start with a research question</h2>
+        <div id="home-questions" class="home-rows" hidden></div>
+        <div id="home-topics" class="home-topics" hidden>
+          <h3>Browse by topic</h3>
+          <ul></ul>
+        </div>
+      </section>
+      <section aria-labelledby="tools-title">
+        <h2 id="tools-title">Research workspaces</h2>
+        <div class="home-rows">
+          <a href="/queries"><span data-icon="route"></span><span><strong>Query Studio</strong><small>Run a validated query and follow its reasoning path.</small></span><span data-icon="arrow-right"></span></a>
+          <a href="/analytics"><span data-icon="sliders"></span><span><strong>Research Analytics</strong><small>Compare publications, participation, citations, and evidence coverage.</small></span><span data-icon="arrow-right"></span></a>
+          <a href="/evidence"><span data-icon="inspect"></span><span><strong>Evidence Inspector</strong><small>Inspect source records, reviewed evidence, and proof premises.</small></span><span data-icon="arrow-right"></span></a>
+        </div>
+      </section>
+    </div>
+  </main>

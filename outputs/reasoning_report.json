@@ -1,0 +1,1249 @@
+{
+  "citation_budget": {
+    "default_depth": 2,
+    "maximum_depth": 5,
+    "maximum_examined_edges": 5000,
+    "maximum_results": 100
+  },
+  "execution": {
+    "example_selection_ms": 47.093,
+    "timing_scope": "Per-rule timings are warm calls, excluding proof validation and I/O. Example selection includes the first citation index build.",
+    "validation_and_setup_ms": 3566.402
+  },
+  "graph_counts": {
+    "edges": 23033,
+    "evidence_records": 13268,
+    "nodes": 10596
+  },
+  "limitations": [
+    "Conclusions are scoped to the recorded snapshot.",
+    "Missing or omitted evidence does not establish a negative fact.",
+    "This report does not assess research method usage."
+  ],
+  "protected_sha256_after": {
+    "data/cleaned_papers.json": "a05fc99d215da1b3dc88de9fa44126fe1cb87836b15e91f32dcea976f556825a",
+    "data/raw_papers.json": "4227e502751cfa10ecc3b16aa96586ce327c01d08ec1e405f2b36f9925b07dd4",
+    "outputs/knowledge_graph.json": "fd6c7f023864b105085ff9fa0db18ad2462bb2fec2d5cd6132d6cd6d0e37115f"
+  },
+  "protected_sha256_before": {
+    "data/cleaned_papers.json": "a05fc99d215da1b3dc88de9fa44126fe1cb87836b15e91f32dcea976f556825a",
+    "data/raw_papers.json": "4227e502751cfa10ecc3b16aa96586ce327c01d08ec1e405f2b36f9925b07dd4",
+    "outputs/knowledge_graph.json": "fd6c7f023864b105085ff9fa0db18ad2462bb2fec2d5cd6132d6cd6d0e37115f"
+  },
+  "rules": [
+    {
+      "alternative_proofs": [],
+      "conclusion": {
+        "arguments": [
+          [
+            "class",
+            "ResearchPaper"
+          ],
+          [
+            "class",
+            "Entity"
+          ]
+        ],
+        "labels": [
+          "Research Paper",
+          "Entity"
+        ],
+        "predicate": "subclassOf"
+      },
+      "execution": {
+        "calls": 5,
+        "median_ms": 0.0543
+      },
+      "external_target": null,
+      "input": [
+        [
+          "class",
+          "ResearchPaper"
+        ]
+      ],
+      "kind": "inferred",
+      "limitations": [
+        "Strict subclass ancestry follows the approved class hierarchy."
+      ],
+      "proofs": [
+        [
+          {
+            "evidence": [
+              "schema:ResearchPaper/IS_A/Work"
+            ],
+            "kind": "asserted",
+            "predicate": "IS_A",
+            "source": [
+              "class",
+              "ResearchPaper"
+            ],
+            "target": [
+              "class",
+              "Work"
+            ]
+          },
+          {
+            "evidence": [
+              "schema:Work/IS_A/Entity"
+            ],
+            "kind": "asserted",
+            "predicate": "IS_A",
+            "source": [
+              "class",
+              "Work"
+            ],
+            "target": [
+              "class",
+              "Entity"
+            ]
+          }
+        ]
+      ],
+      "provenance": {
+        "schema:ResearchPaper/IS_A/Work": {
+          "definition": "ResearchPaper/IS_A/Work",
+          "kind": "schema",
+          "path": "docs/knowledge_graph_schema.md",
+          "version": "step-44-final"
+        },
+        "schema:Work/IS_A/Entity": {
+          "definition": "Work/IS_A/Entity",
+          "kind": "schema",
+          "path": "docs/knowledge_graph_schema.md",
+          "version": "step-44-final"
+        }
+      },
+      "rule_id": "R1",
+      "search_scope": {
+        "conclusions_returned": 2,
+        "depth_limit": null,
+        "examined_edges": null,
+        "proofs_verified": 2,
+        "stop_reasons": [],
+        "truncated": false
+      },
+      "status": "verified",
+      "subject": [
+        "class",
+        "ResearchPaper"
+      ]
+    },
+    {
+      "alternative_proofs": [],
+      "conclusion": {
+        "arguments": [
+          "https://openalex.org/W1563853840",
+          [
+            "class",
+            "Entity"
+          ]
+        ],
+        "labels": [
+          "Machine Learning and Law",
+          "Entity"
+        ],
+        "predicate": "inferredInstanceOf"
+      },
+      "execution": {
+        "calls": 5,
+        "median_ms": 0.1083
+      },
+      "external_target": null,
+      "input": [
+        "https://openalex.org/W1563853840"
+      ],
+      "kind": "inferred",
+      "limitations": [
+        "Only class membership inherits. Attributes and domain relationships do not."
+      ],
+      "proofs": [
+        [
+          {
+            "evidence": [
+              "openalex:/3"
+            ],
+            "kind": "asserted",
+            "predicate": "INSTANCE_OF",
+            "source": "https://openalex.org/W1563853840",
+            "target": [
+              "class",
+              "ResearchPaper"
+            ]
+          },
+          {
+            "evidence": [
+              "schema:ResearchPaper/IS_A/Work"
+            ],
+            "kind": "asserted",
+            "predicate": "IS_A",
+            "source": [
+              "class",
+              "ResearchPaper"
+            ],
+            "target": [
+              "class",
+              "Work"
+            ]
+          },
+          {
+            "evidence": [
+              "schema:Work/IS_A/Entity"
+            ],
+            "kind": "asserted",
+            "predicate": "IS_A",
+            "source": [
+              "class",
+              "Work"
+            ],
+            "target": [
+              "class",
+              "Entity"
+            ]
+          }
+        ]
+      ],
+      "provenance": {
+        "openalex:/3": {
+          "kind": "openalex",
+          "pointer": "/3",
+          "work_id": "https://openalex.org/W1563853840"
+        },
+        "schema:ResearchPaper/IS_A/Work": {
+          "definition": "ResearchPaper/IS_A/Work",
+          "kind": "schema",
+          "path": "docs/knowledge_graph_schema.md",
+          "version": "step-44-final"
+        },
+        "schema:Work/IS_A/Entity": {
+          "definition": "Work/IS_A/Entity",
+          "kind": "schema",
+          "path": "docs/knowledge_graph_schema.md",
+          "version": "step-44-final"
+        }
+      },
+      "rule_id": "R2",
+      "search_scope": {
+        "conclusions_returned": 2,
+        "depth_limit": null,
+        "examined_edges": null,
+        "proofs_verified": 2,
+        "stop_reasons": [],
+        "truncated": false
+      },
+      "status": "verified",
+      "subject": "https://openalex.org/W1563853840"
+    },
+    {
+      "alternative_proofs": [],
+      "conclusion": {
+        "arguments": [
+          "https://openalex.org/T10002",
+          "https://openalex.org/domains/3"
+        ],
+        "labels": [
+          "Advanced Chemical Physics Studies",
+          "Physical Sciences"
+        ],
+        "predicate": "broaderTaxonomy"
+      },
+      "execution": {
+        "calls": 5,
+        "median_ms": 0.0609
+      },
+      "external_target": null,
+      "input": [
+        "https://openalex.org/T10002"
+      ],
+      "kind": "inferred",
+      "limitations": [
+        "Only active taxonomy edges contribute. Taxonomy ancestry grants no class membership."
+      ],
+      "proofs": [
+        [
+          {
+            "evidence": [
+              "openalex:/11/topics/2",
+              "openalex:/40/topics/1",
+              "openalex:/45/topics/1",
+              "openalex:/6/topics/1",
+              "openalex:/68/topics/1",
+              "openalex:/69/topics/2",
+              "openalex:/71/topics/1",
+              "openalex:/87/topics/2",
+              "openalex:/95/topics/1",
+              "openalex:/97/topics/1"
+            ],
+            "kind": "asserted",
+            "predicate": "PART_OF",
+            "source": "https://openalex.org/T10002",
+            "target": "https://openalex.org/subfields/3107"
+          },
+          {
+            "evidence": [
+              "openalex:/11/topics/2",
+              "openalex:/26/topics/1",
+              "openalex:/37/topics/0",
+              "openalex:/37/topics/1",
+              "openalex:/40/topics/1",
+              "openalex:/40/topics/2",
+              "openalex:/45/topics/1",
+              "openalex:/54/topics/0",
+              "openalex:/54/topics/2",
+              "openalex:/6/topics/1",
+              "openalex:/68/topics/1",
+              "openalex:/69/topics/2",
+              "openalex:/71/topics/1",
+              "openalex:/8/topics/0",
+              "openalex:/8/topics/2",
+              "openalex:/87/topics/2",
+              "openalex:/91/topics/0",
+              "openalex:/91/topics/1",
+              "openalex:/95/topics/1",
+              "openalex:/97/topics/1"
+            ],
+            "kind": "asserted",
+            "predicate": "PART_OF",
+            "source": "https://openalex.org/subfields/3107",
+            "target": "https://openalex.org/fields/31"
+          },
+          {
+            "evidence": [
+              "openalex:/10/topics/2",
+              "openalex:/11/topics/2",
+              "openalex:/18/topics/1",
+              "openalex:/18/topics/2",
+              "openalex:/26/topics/0",
+              "openalex:/26/topics/1",
+              "openalex:/37/topics/0",
+              "openalex:/37/topics/1",
+              "openalex:/4/topics/0",
+              "openalex:/4/topics/2",
+              "openalex:/40/topics/1",
+              "openalex:/40/topics/2",
+              "openalex:/41/topics/2",
+              "openalex:/45/topics/1",
+              "openalex:/45/topics/2",
+              "openalex:/5/topics/2",
+              "openalex:/54/topics/0",
+              "openalex:/54/topics/1",
+              "openalex:/54/topics/2",
+              "openalex:/6/topics/1",
+              "openalex:/60/topics/0",
+              "openalex:/60/topics/1",
+              "openalex:/60/topics/2",
+              "openalex:/61/topics/0",
+              "openalex:/61/topics/2",
+              "openalex:/68/topics/1",
+              "openalex:/69/topics/2",
+              "openalex:/71/topics/1",
+              "openalex:/71/topics/2",
+              "openalex:/78/topics/1",
+              "openalex:/8/topics/0",
+              "openalex:/8/topics/1",
+              "openalex:/8/topics/2",
+              "openalex:/87/topics/2",
+              "openalex:/91/topics/0",
+              "openalex:/91/topics/1",
+              "openalex:/91/topics/2",
+              "openalex:/95/topics/1",
+              "openalex:/96/topics/0",
+              "openalex:/97/topics/1"
+            ],
+            "kind": "asserted",
+            "predicate": "PART_OF",
+            "source": "https://openalex.org/fields/31",
+            "target": "https://openalex.org/domains/3"
+          }
+        ]
+      ],
+      "provenance": {
+        "openalex:/10/topics/2": {
+          "kind": "openalex",
+          "pointer": "/10/topics/2",
+          "work_id": "https://openalex.org/W3216449647"
+        },
+        "openalex:/11/topics/2": {
+          "kind": "openalex",
+          "pointer": "/11/topics/2",
+          "work_id": "https://openalex.org/W2171830166"
+        },
+        "openalex:/18/topics/1": {
+          "kind": "openalex",
+          "pointer": "/18/topics/1",
+          "work_id": "https://openalex.org/W2808720320"
+        },
+        "openalex:/18/topics/2": {
+          "kind": "openalex",
+          "pointer": "/18/topics/2",
+          "work_id": "https://openalex.org/W2808720320"
+        },
+        "openalex:/26/topics/0": {
+          "kind": "openalex",
+          "pointer": "/26/topics/0",
+          "work_id": "https://openalex.org/W3013685828"
+        },
+        "openalex:/26/topics/1": {
+          "kind": "openalex",
+          "pointer": "/26/topics/1",
+          "work_id": "https://openalex.org/W3013685828"
+        },
+        "openalex:/37/topics/0": {
+          "kind": "openalex",
+          "pointer": "/37/topics/0",
+          "work_id": "https://openalex.org/W3106714810"
+        },
+        "openalex:/37/topics/1": {
+          "kind": "openalex",
+          "pointer": "/37/topics/1",
+          "work_id": "https://openalex.org/W3106714810"
+        },
+        "openalex:/4/topics/0": {
+          "kind": "openalex",
+          "pointer": "/4/topics/0",
+          "work_id": "https://openalex.org/W2337082154"
+        },
+        "openalex:/4/topics/2": {
+          "kind": "openalex",
+          "pointer": "/4/topics/2",
+          "work_id": "https://openalex.org/W2337082154"
+        },
+        "openalex:/40/topics/1": {
+          "kind": "openalex",
+          "pointer": "/40/topics/1",
+          "work_id": "https://openalex.org/W3010488723"
+        },
+        "openalex:/40/topics/2": {
+          "kind": "openalex",
+          "pointer": "/40/topics/2",
+          "work_id": "https://openalex.org/W3010488723"
+        },
+        "openalex:/41/topics/2": {
+          "kind": "openalex",
+          "pointer": "/41/topics/2",
+          "work_id": "https://openalex.org/W3125983160"
+        },
+        "openalex:/45/topics/1": {
+          "kind": "openalex",
+          "pointer": "/45/topics/1",
+          "work_id": "https://openalex.org/W2020786104"
+        },
+        "openalex:/45/topics/2": {
+          "kind": "openalex",
+          "pointer": "/45/topics/2",
+          "work_id": "https://openalex.org/W2020786104"
+        },
+        "openalex:/5/topics/2": {
+          "kind": "openalex",
+          "pointer": "/5/topics/2",
+          "work_id": "https://openalex.org/W2923537029"
+        },
+        "openalex:/54/topics/0": {
+          "kind": "openalex",
+          "pointer": "/54/topics/0",
+          "work_id": "https://openalex.org/W2015811642"
+        },
+        "openalex:/54/topics/1": {
+          "kind": "openalex",
+          "pointer": "/54/topics/1",
+          "work_id": "https://openalex.org/W2015811642"
+        },
+        "openalex:/54/topics/2": {
+          "kind": "openalex",
+          "pointer": "/54/topics/2",
+          "work_id": "https://openalex.org/W2015811642"
+        },
+        "openalex:/6/topics/1": {
+          "kind": "openalex",
+          "pointer": "/6/topics/1",
+          "work_id": "https://openalex.org/W2972418846"
+        },
+        "openalex:/60/topics/0": {
+          "kind": "openalex",
+          "pointer": "/60/topics/0",
+          "work_id": "https://openalex.org/W2119936234"
+        },
+        "openalex:/60/topics/1": {
+          "kind": "openalex",
+          "pointer": "/60/topics/1",
+          "work_id": "https://openalex.org/W2119936234"
+        },
+        "openalex:/60/topics/2": {
+          "kind": "openalex",
+          "pointer": "/60/topics/2",
+          "work_id": "https://openalex.org/W2119936234"
+        },
+        "openalex:/61/topics/0": {
+          "kind": "openalex",
+          "pointer": "/61/topics/0",
+          "work_id": "https://openalex.org/W4295101746"
+        },
+        "openalex:/61/topics/2": {
+          "kind": "openalex",
+          "pointer": "/61/topics/2",
+          "work_id": "https://openalex.org/W4295101746"
+        },
+        "openalex:/68/topics/1": {
+          "kind": "openalex",
+          "pointer": "/68/topics/1",
+          "work_id": "https://openalex.org/W2945964866"
+        },
+        "openalex:/69/topics/2": {
+          "kind": "openalex",
+          "pointer": "/69/topics/2",
+          "work_id": "https://openalex.org/W3049675384"
+        },
+        "openalex:/71/topics/1": {
+          "kind": "openalex",
+          "pointer": "/71/topics/1",
+          "work_id": "https://openalex.org/W2520022941"
+        },
+        "openalex:/71/topics/2": {
+          "kind": "openalex",
+          "pointer": "/71/topics/2",
+          "work_id": "https://openalex.org/W2520022941"
+        },
+        "openalex:/78/topics/1": {
+          "kind": "openalex",
+          "pointer": "/78/topics/1",
+          "work_id": "https://openalex.org/W2600297185"
+        },
+        "openalex:/8/topics/0": {
+          "kind": "openalex",
+          "pointer": "/8/topics/0",
+          "work_id": "https://openalex.org/W2559394418"
+        },
+        "openalex:/8/topics/1": {
+          "kind": "openalex",
+          "pointer": "/8/topics/1",
+          "work_id": "https://openalex.org/W2559394418"
+        },
+        "openalex:/8/topics/2": {
+          "kind": "openalex",
+          "pointer": "/8/topics/2",
+          "work_id": "https://openalex.org/W2559394418"
+        },
+        "openalex:/87/topics/2": {
+          "kind": "openalex",
+          "pointer": "/87/topics/2",
+          "work_id": "https://openalex.org/W3122333722"
+        },
+        "openalex:/91/topics/0": {
+          "kind": "openalex",
+          "pointer": "/91/topics/0",
+          "work_id": "https://openalex.org/W2521267242"
+        },
+        "openalex:/91/topics/1": {
+          "kind": "openalex",
+          "pointer": "/91/topics/1",
+          "work_id": "https://openalex.org/W2521267242"
+        },
+        "openalex:/91/topics/2": {
+          "kind": "openalex",
+          "pointer": "/91/topics/2",
+          "work_id": "https://openalex.org/W2521267242"
+        },
+        "openalex:/95/topics/1": {
+          "kind": "openalex",
+          "pointer": "/95/topics/1",
+          "work_id": "https://openalex.org/W2620687153"
+        },
+        "openalex:/96/topics/0": {
+          "kind": "openalex",
+          "pointer": "/96/topics/0",
+          "work_id": "https://openalex.org/W3089372361"
+        },
+        "openalex:/97/topics/1": {
+          "kind": "openalex",
+          "pointer": "/97/topics/1",
+          "work_id": "https://openalex.org/W2943162653"
+        }
+      },
+      "rule_id": "R3",
+      "search_scope": {
+        "conclusions_returned": 3,
+        "depth_limit": null,
+        "examined_edges": null,
+        "proofs_verified": 3,
+        "stop_reasons": [],
+        "truncated": false
+      },
+      "status": "verified",
+      "subject": "https://openalex.org/T10002"
+    },
+    {
+      "alternative_proofs": [],
+      "conclusion": {
+        "arguments": [
+          "https://openalex.org/W1563853840",
+          "https://openalex.org/domains/2"
+        ],
+        "labels": [
+          "Machine Learning and Law",
+          "Social Sciences"
+        ],
+        "predicate": "indexedUnder"
+      },
+      "execution": {
+        "calls": 5,
+        "median_ms": 0.1632
+      },
+      "external_target": null,
+      "input": [
+        "https://openalex.org/W1563853840"
+      ],
+      "kind": "inferred",
+      "limitations": [
+        "Broader indexing is a retrieval view. It supplies no evidence of method usage."
+      ],
+      "proofs": [
+        [
+          {
+            "evidence": [
+              "openalex:/3/topics/2"
+            ],
+            "kind": "asserted",
+            "predicate": "HAS_TOPIC",
+            "source": "https://openalex.org/W1563853840",
+            "target": "https://openalex.org/T13364"
+          },
+          {
+            "evidence": [
+              "openalex:/3/topics/2"
+            ],
+            "kind": "asserted",
+            "predicate": "PART_OF",
+            "source": "https://openalex.org/T13364",
+            "target": "https://openalex.org/subfields/3308"
+          },
+          {
+            "evidence": [
+              "openalex:/3/topics/0",
+              "openalex:/3/topics/2",
+              "openalex:/30/topics/1",
+              "openalex:/74/topics/2"
+            ],
+            "kind": "asserted",
+            "predicate": "PART_OF",
+            "source": "https://openalex.org/subfields/3308",
+            "target": "https://openalex.org/fields/33"
+          },
+          {
+            "evidence": [
+              "openalex:/12/topics/2",
+              "openalex:/13/topics/2",
+              "openalex:/29/topics/1",
+              "openalex:/3/topics/0",
+              "openalex:/3/topics/2",
+              "openalex:/30/topics/1",
+              "openalex:/47/topics/2",
+              "openalex:/74/topics/0",
+              "openalex:/74/topics/2",
+              "openalex:/94/topics/2"
+            ],
+            "kind": "asserted",
+            "predicate": "PART_OF",
+            "source": "https://openalex.org/fields/33",
+            "target": "https://openalex.org/domains/2"
+          }
+        ],
+        [
+          {
+            "evidence": [
+              "openalex:/3/topics/0"
+            ],
+            "kind": "asserted",
+            "predicate": "HAS_TOPIC",
+            "source": "https://openalex.org/W1563853840",
+            "target": "https://openalex.org/T13643"
+          },
+          {
+            "evidence": [
+              "openalex:/3/topics/0"
+            ],
+            "kind": "asserted",
+            "predicate": "PART_OF",
+            "source": "https://openalex.org/T13643",
+            "target": "https://openalex.org/subfields/3308"
+          },
+          {
+            "evidence": [
+              "openalex:/3/topics/0",
+              "openalex:/3/topics/2",
+              "openalex:/30/topics/1",
+              "openalex:/74/topics/2"
+            ],
+            "kind": "asserted",
+            "predicate": "PART_OF",
+            "source": "https://openalex.org/subfields/3308",
+            "target": "https://openalex.org/fields/33"
+          },
+          {
+            "evidence": [
+              "openalex:/12/topics/2",
+              "openalex:/13/topics/2",
+              "openalex:/29/topics/1",
+              "openalex:/3/topics/0",
+              "openalex:/3/topics/2",
+              "openalex:/30/topics/1",
+              "openalex:/47/topics/2",
+              "openalex:/74/topics/0",
+              "openalex:/74/topics/2",
+              "openalex:/94/topics/2"
+            ],
+            "kind": "asserted",
+            "predicate": "PART_OF",
+            "source": "https://openalex.org/fields/33",
+            "target": "https://openalex.org/domains/2"
+          }
+        ]
+      ],
+      "provenance": {
+        "openalex:/12/topics/2": {
+          "kind": "openalex",
+          "pointer": "/12/topics/2",
+          "work_id": "https://openalex.org/W2118020653"
+        },
+        "openalex:/13/topics/2": {
+          "kind": "openalex",
+          "pointer": "/13/topics/2",
+          "work_id": "https://openalex.org/W2610886376"
+        },
+        "openalex:/29/topics/1": {
+          "kind": "openalex",
+          "pointer": "/29/topics/1",
+          "work_id": "https://openalex.org/W2889976627"
+        },
+        "openalex:/3/topics/0": {
+          "kind": "openalex",
+          "pointer": "/3/topics/0",
+          "work_id": "https://openalex.org/W1563853840"
+        },
+        "openalex:/3/topics/2": {
+          "kind": "openalex",
+          "pointer": "/3/topics/2",
+          "work_id": "https://openalex.org/W1563853840"
+        },
+        "openalex:/30/topics/1": {
+          "kind": "openalex",
+          "pointer": "/30/topics/1",
+          "work_id": "https://openalex.org/W2606916050"
+        },
+        "openalex:/47/topics/2": {
+          "kind": "openalex",
+          "pointer": "/47/topics/2",
+          "work_id": "https://openalex.org/W2275238446"
+        },
+        "openalex:/74/topics/0": {
+          "kind": "openalex",
+          "pointer": "/74/topics/0",
+          "work_id": "https://openalex.org/W4319039935"
+        },
+        "openalex:/74/topics/2": {
+          "kind": "openalex",
+          "pointer": "/74/topics/2",
+          "work_id": "https://openalex.org/W4319039935"
+        },
+        "openalex:/94/topics/2": {
+          "kind": "openalex",
+          "pointer": "/94/topics/2",
+          "work_id": "https://openalex.org/W3209809080"
+        }
+      },
+      "rule_id": "R4",
+      "search_scope": {
+        "conclusions_returned": 6,
+        "depth_limit": null,
+        "examined_edges": null,
+        "proofs_verified": 9,
+        "stop_reasons": [],
+        "truncated": false
+      },
+      "status": "verified",
+      "subject": "https://openalex.org/W1563853840"
+    },
+    {
+      "alternative_proofs": [],
+      "conclusion": {
+        "arguments": [
+          "https://openalex.org/W1563853840",
+          "https://openalex.org/A5044893361"
+        ],
+        "labels": [
+          "Machine Learning and Law",
+          "Harry Surden"
+        ],
+        "predicate": "creditedAuthor"
+      },
+      "execution": {
+        "calls": 5,
+        "median_ms": 0.0563
+      },
+      "external_target": null,
+      "input": [
+        "https://openalex.org/W1563853840"
+      ],
+      "kind": "inferred",
+      "limitations": [
+        "Credit is limited to resolved authors on this publication."
+      ],
+      "proofs": [
+        [
+          {
+            "evidence": [
+              "mapping:/3/authors/0"
+            ],
+            "kind": "asserted",
+            "predicate": "HAS_AUTHORSHIP",
+            "source": "https://openalex.org/W1563853840",
+            "target": [
+              "authorship",
+              "https://openalex.org/W1563853840",
+              "author",
+              "https://openalex.org/A5044893361"
+            ]
+          },
+          {
+            "evidence": [
+              "openalex:/3/authors/0"
+            ],
+            "kind": "asserted",
+            "predicate": "HAS_AUTHOR",
+            "source": [
+              "authorship",
+              "https://openalex.org/W1563853840",
+              "author",
+              "https://openalex.org/A5044893361"
+            ],
+            "target": "https://openalex.org/A5044893361"
+          }
+        ]
+      ],
+      "provenance": {
+        "mapping:/3/authors/0": {
+          "kind": "mapping",
+          "pointer": "/3/authors/0",
+          "work_id": "https://openalex.org/W1563853840"
+        },
+        "openalex:/3/authors/0": {
+          "kind": "openalex",
+          "pointer": "/3/authors/0",
+          "work_id": "https://openalex.org/W1563853840"
+        }
+      },
+      "rule_id": "R5",
+      "search_scope": {
+        "conclusions_returned": 1,
+        "depth_limit": null,
+        "examined_edges": null,
+        "proofs_verified": 1,
+        "stop_reasons": [],
+        "truncated": false
+      },
+      "status": "verified",
+      "subject": "https://openalex.org/W1563853840"
+    },
+    {
+      "alternative_proofs": [],
+      "conclusion": {
+        "arguments": [
+          "https://openalex.org/W2520022941",
+          "https://openalex.org/W1502922572"
+        ],
+        "labels": [
+          "Bypassing the Kohn-Sham equations with machine learning",
+          null
+        ],
+        "predicate": "reachableByCitation"
+      },
+      "execution": {
+        "calls": 5,
+        "median_ms": 0.4891
+      },
+      "external_target": true,
+      "input": [
+        "https://openalex.org/W2520022941"
+      ],
+      "kind": "inferred",
+      "limitations": [
+        "Reachability follows recorded outgoing citations within the search scope.",
+        "External works end traversal. A multi-hop path supplies no direct citation."
+      ],
+      "proofs": [
+        [
+          {
+            "evidence": [
+              "openalex:/71/referenced_work_ids/26"
+            ],
+            "kind": "asserted",
+            "predicate": "CITES",
+            "source": "https://openalex.org/W2520022941",
+            "target": "https://openalex.org/W2020786104"
+          },
+          {
+            "evidence": [
+              "openalex:/45/referenced_work_ids/1"
+            ],
+            "kind": "asserted",
+            "predicate": "CITES",
+            "source": "https://openalex.org/W2020786104",
+            "target": "https://openalex.org/W1502922572"
+          }
+        ]
+      ],
+      "provenance": {
+        "openalex:/45/referenced_work_ids/1": {
+          "kind": "openalex",
+          "pointer": "/45/referenced_work_ids/1",
+          "work_id": "https://openalex.org/W2020786104"
+        },
+        "openalex:/71/referenced_work_ids/26": {
+          "kind": "openalex",
+          "pointer": "/71/referenced_work_ids/26",
+          "work_id": "https://openalex.org/W2520022941"
+        }
+      },
+      "rule_id": "R6",
+      "search_scope": {
+        "conclusions_returned": 74,
+        "depth_limit": 2,
+        "examined_edges": 81,
+        "proofs_verified": 81,
+        "stop_reasons": [],
+        "truncated": false
+      },
+      "status": "verified",
+      "subject": "https://openalex.org/W2520022941"
+    },
+    {
+      "alternative_proofs": [],
+      "conclusion": {
+        "arguments": [
+          "https://openalex.org/I204250578",
+          "https://openalex.org/W2020786104"
+        ],
+        "labels": [
+          "University of California, Irvine",
+          "Finding Density Functionals with Machine Learning"
+        ],
+        "predicate": "institutionRepresentedOn"
+      },
+      "execution": {
+        "calls": 5,
+        "median_ms": 0.166
+      },
+      "external_target": null,
+      "input": [
+        "https://openalex.org/W2020786104"
+      ],
+      "kind": "inferred",
+      "limitations": [
+        "Representation applies to this publication and its recorded participation.",
+        "It supplies no current affiliation or institutional endorsement."
+      ],
+      "proofs": [
+        [
+          {
+            "evidence": [
+              "mapping:/45/authors/4"
+            ],
+            "kind": "asserted",
+            "predicate": "HAS_AUTHORSHIP",
+            "source": "https://openalex.org/W2020786104",
+            "target": [
+              "authorship",
+              "https://openalex.org/W2020786104",
+              "author",
+              "https://openalex.org/A5037708910"
+            ]
+          },
+          {
+            "evidence": [
+              "openalex:/45/authors/4/institutions/0"
+            ],
+            "kind": "asserted",
+            "predicate": "HAS_AFFILIATION",
+            "source": [
+              "authorship",
+              "https://openalex.org/W2020786104",
+              "author",
+              "https://openalex.org/A5037708910"
+            ],
+            "target": "https://openalex.org/I204250578"
+          }
+        ],
+        [
+          {
+            "evidence": [
+              "mapping:/45/authors/0"
+            ],
+            "kind": "asserted",
+            "predicate": "HAS_AUTHORSHIP",
+            "source": "https://openalex.org/W2020786104",
+            "target": [
+              "authorship",
+              "https://openalex.org/W2020786104",
+              "row",
+              0
+            ]
+          },
+          {
+            "evidence": [
+              "openalex:/45/authors/0/institutions/0"
+            ],
+            "kind": "asserted",
+            "predicate": "HAS_AFFILIATION",
+            "source": [
+              "authorship",
+              "https://openalex.org/W2020786104",
+              "row",
+              0
+            ],
+            "target": "https://openalex.org/I204250578"
+          }
+        ]
+      ],
+      "provenance": {
+        "mapping:/45/authors/0": {
+          "kind": "mapping",
+          "pointer": "/45/authors/0",
+          "work_id": "https://openalex.org/W2020786104"
+        },
+        "mapping:/45/authors/4": {
+          "kind": "mapping",
+          "pointer": "/45/authors/4",
+          "work_id": "https://openalex.org/W2020786104"
+        },
+        "openalex:/45/authors/0/institutions/0": {
+          "kind": "openalex",
+          "pointer": "/45/authors/0/institutions/0",
+          "work_id": "https://openalex.org/W2020786104"
+        },
+        "openalex:/45/authors/4/institutions/0": {
+          "kind": "openalex",
+          "pointer": "/45/authors/4/institutions/0",
+          "work_id": "https://openalex.org/W2020786104"
+        }
+      },
+      "rule_id": "R7",
+      "search_scope": {
+        "conclusions_returned": 5,
+        "depth_limit": null,
+        "examined_edges": null,
+        "proofs_verified": 8,
+        "stop_reasons": [],
+        "truncated": false
+      },
+      "status": "verified",
+      "subject": "https://openalex.org/I204250578"
+    },
+    {
+      "alternative_proofs": [],
+      "conclusion": {
+        "arguments": [
+          "https://openalex.org/A5110057218",
+          "https://openalex.org/A5141802693",
+          "https://openalex.org/W1639032689"
+        ],
+        "labels": [
+          "David E. Goldberg",
+          "David Robson",
+          "Genetic Algorithms in Search, Optimization and Machine Learning"
+        ],
+        "predicate": "coauthoredOn"
+      },
+      "execution": {
+        "calls": 5,
+        "median_ms": 0.1535
+      },
+      "external_target": null,
+      "input": [
+        "https://openalex.org/W1639032689",
+        "https://openalex.org/A5110057218"
+      ],
+      "kind": "inferred",
+      "limitations": [
+        "The shared publication witnesses coauthorship for distinct resolved authors."
+      ],
+      "proofs": [
+        [
+          {
+            "evidence": [
+              "mapping:/75/authors/0"
+            ],
+            "kind": "asserted",
+            "predicate": "HAS_AUTHORSHIP",
+            "source": "https://openalex.org/W1639032689",
+            "target": [
+              "authorship",
+              "https://openalex.org/W1639032689",
+              "author",
+              "https://openalex.org/A5110057218"
+            ]
+          },
+          {
+            "evidence": [
+              "openalex:/75/authors/0"
+            ],
+            "kind": "asserted",
+            "predicate": "HAS_AUTHOR",
+            "source": [
+              "authorship",
+              "https://openalex.org/W1639032689",
+              "author",
+              "https://openalex.org/A5110057218"
+            ],
+            "target": "https://openalex.org/A5110057218"
+          },
+          {
+            "evidence": [
+              "mapping:/75/authors/1"
+            ],
+            "kind": "asserted",
+            "predicate": "HAS_AUTHORSHIP",
+            "source": "https://openalex.org/W1639032689",
+            "target": [
+              "authorship",
+              "https://openalex.org/W1639032689",
+              "author",
+              "https://openalex.org/A5141802693"
+            ]
+          },
+          {
+            "evidence": [
+              "openalex:/75/authors/1"
+            ],
+            "kind": "asserted",
+            "predicate": "HAS_AUTHOR",
+            "source": [
+              "authorship",
+              "https://openalex.org/W1639032689",
+              "author",
+              "https://openalex.org/A5141802693"
+            ],
+            "target": "https://openalex.org/A5141802693"
+          }
+        ]
+      ],
+      "provenance": {
+        "mapping:/75/authors/0": {
+          "kind": "mapping",
+          "pointer": "/75/authors/0",
+          "work_id": "https://openalex.org/W1639032689"
+        },
+        "mapping:/75/authors/1": {
+          "kind": "mapping",
+          "pointer": "/75/authors/1",
+          "work_id": "https://openalex.org/W1639032689"
+        },
+        "openalex:/75/authors/0": {
+          "kind": "openalex",
+          "pointer": "/75/authors/0",
+          "work_id": "https://openalex.org/W1639032689"
+        },
+        "openalex:/75/authors/1": {
+          "kind": "openalex",
+          "pointer": "/75/authors/1",
+          "work_id": "https://openalex.org/W1639032689"
+        }
+      },
+      "rule_id": "R8",
+      "search_scope": {
+        "conclusions_returned": 1,
+        "depth_limit": null,
+        "examined_edges": 2,
+        "proofs_verified": 1,
+        "stop_reasons": [],
+        "truncated": false
+      },
+      "status": "verified",
+      "subject": "https://openalex.org/A5110057218"
+    },
+    {
+      "alternative_proofs": [],
+      "conclusion": {
+        "arguments": [
+          "https://openalex.org/W2797402103",
+          "https://openalex.org/W2943162653",
+          "https://openalex.org/W1131018472"
+        ],
+        "labels": [
+          "Machine learning in catalysis",
+          "Machine learning for renewable energy materials",
+          null
+        ],
+        "predicate": "sharedReference"
+      },
+      "execution": {
+        "calls": 5,
+        "median_ms": 0.0947
+      },
+      "external_target": null,
+      "input": [
+        "https://openalex.org/W2797402103",
+        "https://openalex.org/W2943162653"
+      ],
+      "kind": "inferred",
+      "limitations": [
+        "A shared direct reference supplies no evidence of collaboration."
+      ],
+      "proofs": [
+        [
+          {
+            "evidence": [
+              "openalex:/7/referenced_work_ids/0"
+            ],
+            "kind": "asserted",
+            "predicate": "CITES",
+            "source": "https://openalex.org/W2797402103",
+            "target": "https://openalex.org/W1131018472"
+          },
+          {
+            "evidence": [
+              "openalex:/97/referenced_work_ids/1"
+            ],
+            "kind": "asserted",
+            "predicate": "CITES",
+            "source": "https://openalex.org/W2943162653",
+            "target": "https://openalex.org/W1131018472"
+          }
+        ]
+      ],
+      "provenance": {
+        "openalex:/7/referenced_work_ids/0": {
+          "kind": "openalex",
+          "pointer": "/7/referenced_work_ids/0",
+          "work_id": "https://openalex.org/W2797402103"
+        },
+        "openalex:/97/referenced_work_ids/1": {
+          "kind": "openalex",
+          "pointer": "/97/referenced_work_ids/1",
+          "work_id": "https://openalex.org/W2943162653"
+        }
+      },
+      "rule_id": "R9",
+      "search_scope": {
+        "conclusions_returned": 9,
+        "depth_limit": null,
+        "examined_edges": 27,
+        "proofs_verified": 9,
+        "stop_reasons": [],
+        "truncated": false
+      },
+      "status": "verified",
+      "subject": "https://openalex.org/W2797402103"
+    }
+  ],
+  "schema_version": "step-44-final",
+  "snapshot": {
+    "path": "data/cleaned_papers.json",
+    "sha256": "a05fc99d215da1b3dc88de9fa44126fe1cb87836b15e91f32dcea976f556825a"
+  },
+  "source": "validated OpenAlex snapshot",
+  "step": 46,
+  "verification": {
+    "all_returned_conclusions_checked": true,
+    "canonical_citation_paths_verified": 74,
+    "deterministic": true,
+    "graph_unchanged": true
+  }
+}

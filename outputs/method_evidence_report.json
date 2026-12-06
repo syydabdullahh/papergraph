@@ -1,0 +1,889 @@
+{
+  "abstract_statuses": {
+    "unavailable": 16,
+    "withheld": 84
+  },
+  "accepted_assessments": {
+    "DESCRIBES_METHOD": 1,
+    "MENTIONS_METHOD": 0,
+    "USES_METHOD": 0
+  },
+  "baseline_counts": {
+    "edges": 23033,
+    "evidence_records": 13268,
+    "nodes": 10596
+  },
+  "candidate_methods": {
+    "m0001": 4,
+    "m0003": 4,
+    "m0004": 3,
+    "m0005": 1
+  },
+  "candidate_papers": 9,
+  "candidate_records": 12,
+  "candidate_states": {
+    "ambiguous": 7,
+    "unassessed": 5
+  },
+  "enrichment": {
+    "graph_bytes": 7780928,
+    "graph_sha256": "1fdc3feafd9097986426e60e14288b354bcd42c3f91fac3a57d4744857878797"
+  },
+  "external_evidence_registered": 0,
+  "external_registry_sha256": "3cade36d27596b2b674c35dc7c832feebc9f118ea6cc5f37440eca2d46db00c9",
+  "method_edges": {
+    "DESCRIBES_METHOD": 1,
+    "MENTIONS_METHOD": 0,
+    "USES_METHOD": 0
+  },
+  "papers_requiring_source_collection": [
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": null,
+      "paper_id": "https://openalex.org/W1563853840",
+      "title": "Machine Learning and Law"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": null,
+      "paper_id": "https://openalex.org/W1639032689",
+      "title": "Genetic Algorithms in Search, Optimization and Machine Learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1145/319382.319388",
+      "paper_id": "https://openalex.org/W1969733464",
+      "title": "Machine learning and data mining"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1145/212094.212114",
+      "paper_id": "https://openalex.org/W2013640190",
+      "title": "Overfitting and undercomputing in machine learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1080/00107514.2014.964942",
+      "paper_id": "https://openalex.org/W2015811642",
+      "title": "An introduction to quantum machine learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1103/physrevlett.108.253002",
+      "paper_id": "https://openalex.org/W2020786104",
+      "title": "Finding Density Functionals with Machine Learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1145/219717.219768",
+      "paper_id": "https://openalex.org/W2042385018",
+      "title": "Applications of machine learning and rule induction"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1109/msp.2010.936730",
+      "paper_id": "https://openalex.org/W2045732268",
+      "title": "Machine Learning in Medical Imaging"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1145/505282.505283",
+      "paper_id": "https://openalex.org/W2118020653",
+      "title": "Machine learning in automated text categorization"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1142/s0218271810017160",
+      "paper_id": "https://openalex.org/W2119936234",
+      "title": "DATA MINING AND MACHINE LEARNING IN ASTRONOMY"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.2174/138620709788167980",
+      "paper_id": "https://openalex.org/W2121776789",
+      "title": "Machine Learning in Virtual Screening"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1109/17.293383",
+      "paper_id": "https://openalex.org/W2122842398",
+      "title": "A review of machine learning in scheduling"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1007/s10994-010-5188-5",
+      "paper_id": "https://openalex.org/W2125908420",
+      "title": "The security of machine learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "unavailable",
+      "doi": "https://doi.org/10.1023/a:1020281327116",
+      "paper_id": "https://openalex.org/W2135194391",
+      "title": "An Introduction to MCMC for Machine Learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.3389/fninf.2014.00014",
+      "paper_id": "https://openalex.org/W2151591509",
+      "title": "Machine learning for neuroimaging with scikit-learn"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1145/2347736.2347755",
+      "paper_id": "https://openalex.org/W2161336914",
+      "title": "A few useful things to know about machine learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1214/009053607000000677",
+      "paper_id": "https://openalex.org/W2168029744",
+      "title": "Kernel methods in machine learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1002/wcms.1183",
+      "paper_id": "https://openalex.org/W2171830166",
+      "title": "Machine learning methods in chemoinformatics"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1016/j.gsf.2015.07.003",
+      "paper_id": "https://openalex.org/W2218047931",
+      "title": "Machine learning in geosciences and remote sensing"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1145/2786984.2786995",
+      "paper_id": "https://openalex.org/W2244501064",
+      "title": "Scikit-learn: Machine Learning Without Learning the Machinery"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1001/jama.2015.18421",
+      "paper_id": "https://openalex.org/W2254050631",
+      "title": "Machine Learning and the Profession of Medicine"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": null,
+      "paper_id": "https://openalex.org/W2275238446",
+      "title": "Student Modeling and Machine Learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "unavailable",
+      "doi": "https://doi.org/10.1038/nphys4035",
+      "paper_id": "https://openalex.org/W2337082154",
+      "title": "Machine learning phases of matter"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.21037/atm.2016.03.37",
+      "paper_id": "https://openalex.org/W2342603028",
+      "title": "Introduction to machine learning: k-nearest neighbors"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1080/21693277.2016.1192517",
+      "paper_id": "https://openalex.org/W2464234006",
+      "title": "Machine learning in manufacturing: advantages, challenges, and applications"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1038/s41467-017-00839-3",
+      "paper_id": "https://openalex.org/W2520022941",
+      "title": "Bypassing the Kohn-Sham equations with machine learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1103/physrevlett.117.130501",
+      "paper_id": "https://openalex.org/W2521267242",
+      "title": "Quantum-Enhanced Machine Learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "unavailable",
+      "doi": "https://doi.org/10.1038/nature23474",
+      "paper_id": "https://openalex.org/W2559394418",
+      "title": "Quantum machine learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": null,
+      "paper_id": "https://openalex.org/W2568556896",
+      "title": "Learning scikit-learn: Machine Learning in Python"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "unavailable",
+      "doi": "https://doi.org/10.1007/s40304-017-0103-z",
+      "paper_id": "https://openalex.org/W2600297185",
+      "title": "A Proposal on Machine Learning via Dynamical Systems"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "unavailable",
+      "doi": "https://doi.org/10.1016/j.eswa.2017.04.006",
+      "paper_id": "https://openalex.org/W2606916050",
+      "title": "Machine learning models and bankruptcy prediction"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1257/jep.31.2.87",
+      "paper_id": "https://openalex.org/W2610886376",
+      "title": "Machine Learning: An Applied Econometric Approach"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1126/sciadv.1701816",
+      "paper_id": "https://openalex.org/W2620687153",
+      "title": "Machine learning unifies the modeling of materials and molecules"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1523/eneuro.0506-19.2020",
+      "paper_id": "https://openalex.org/W2742869703",
+      "title": "Machine Learning for Neural Decoding"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": null,
+      "paper_id": "https://openalex.org/W2750706139",
+      "title": "Introduction to Machine Learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "unavailable",
+      "doi": "https://doi.org/10.1038/s41929-018-0056-y",
+      "paper_id": "https://openalex.org/W2797402103",
+      "title": "Machine learning in catalysis"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1016/j.ecoser.2018.04.004",
+      "paper_id": "https://openalex.org/W2802953454",
+      "title": "Machine learning for ecosystem services"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1063/1.5039508",
+      "paper_id": "https://openalex.org/W2808720320",
+      "title": "Attractor reconstruction by machine learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1109/access.2019.2917620",
+      "paper_id": "https://openalex.org/W2811120218",
+      "title": "Diversity in Machine Learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1038/s41746-018-0061-1",
+      "paper_id": "https://openalex.org/W2889976627",
+      "title": "Machine learning and medical education"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1038/s41467-019-09103-2",
+      "paper_id": "https://openalex.org/W2919338369",
+      "title": "Machine-learning reprogrammable metasurface imager"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "unavailable",
+      "doi": "https://doi.org/10.1557/mrc.2019.32",
+      "paper_id": "https://openalex.org/W2922787593",
+      "title": "Machine learning for composite materials"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1080/0015198x.2019.1596678",
+      "paper_id": "https://openalex.org/W2923002376",
+      "title": "Machine Learning for Stock Selection"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1103/revmodphys.91.045002",
+      "paper_id": "https://openalex.org/W2923537029",
+      "title": "Machine learning and the physical sciences"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.24187/ecostat.2018.505d.1970",
+      "paper_id": "https://openalex.org/W2936610054",
+      "title": "Econometrics and Machine Learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1039/c9ta02356a",
+      "paper_id": "https://openalex.org/W2943162653",
+      "title": "Machine learning for renewable energy materials"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1002/cctc.201900595",
+      "paper_id": "https://openalex.org/W2945964866",
+      "title": "Machine Learning for Computational Heterogeneous Catalysis"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1109/jproc.2018.2817118",
+      "paper_id": "https://openalex.org/W2962724414",
+      "title": "Machine Learning in Compiler Optimization"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "unavailable",
+      "doi": "https://doi.org/10.1016/j.jelectrocard.2019.08.008",
+      "paper_id": "https://openalex.org/W2968959539",
+      "title": "Machine learning in the electrocardiogram"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.5194/soil-6-35-2020",
+      "paper_id": "https://openalex.org/W2972050955",
+      "title": "Machine learning and soil sciences: a review aided by machine learning tools"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1002/inf2.12028",
+      "paper_id": "https://openalex.org/W2972418846",
+      "title": "Machine learning in materials science"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1093/aje/kwz189",
+      "paper_id": "https://openalex.org/W2973032093",
+      "title": "What is Machine Learning? A Primer for the Epidemiologist"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "unavailable",
+      "doi": null,
+      "paper_id": "https://openalex.org/W2976265969",
+      "title": "Optimization, and Machine Learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": null,
+      "paper_id": "https://openalex.org/W2979801952",
+      "title": "Machine Learning with TensorFlow"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.3390/app9204396",
+      "paper_id": "https://openalex.org/W2980576170",
+      "title": "Machine Learning and Deep Learning Methods for Intrusion Detection Systems: A Survey"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1121/1.5133944",
+      "paper_id": "https://openalex.org/W2989691494",
+      "title": "Machine learning in acoustics: Theory and applications"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1021/acscatal.9b04321",
+      "paper_id": "https://openalex.org/W2995106228",
+      "title": "Machine Learning in Enzyme Engineering"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "unavailable",
+      "doi": "https://doi.org/10.1016/j.inffus.2019.12.001",
+      "paper_id": "https://openalex.org/W2995201943",
+      "title": "A survey on machine learning for data fusion"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1145/3359786",
+      "paper_id": "https://openalex.org/W2996061341",
+      "title": "Techniques for interpretable machine learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1145/3377454",
+      "paper_id": "https://openalex.org/W2996075766",
+      "title": "A Survey on Distributed Machine Learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "unavailable",
+      "doi": "https://doi.org/10.1007/s11142-020-09563-8",
+      "paper_id": "https://openalex.org/W2998186396",
+      "title": "Using machine learning to detect misstatements"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1016/j.patrec.2020.02.017",
+      "paper_id": "https://openalex.org/W3005743304",
+      "title": "Machine Learning for Cultural Heritage: A Survey"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.3390/info11040193",
+      "paper_id": "https://openalex.org/W3006150655",
+      "title": "Machine Learning in Python: Main Developments and Technology Trends in Data Science, Machine Learning, and Artificial Intelligence"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1021/acs.jpclett.9b03664",
+      "paper_id": "https://openalex.org/W3010488723",
+      "title": "Quantum Chemistry in the Age of Machine Learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1080/23746149.2020.1797528",
+      "paper_id": "https://openalex.org/W3013685828",
+      "title": "Machine learning for quantum matter"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "unavailable",
+      "doi": "https://doi.org/10.1007/s11837-020-04155-y",
+      "paper_id": "https://openalex.org/W3016989108",
+      "title": "Machine Learning in Additive Manufacturing: A Review"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1038/s41467-020-17844-8",
+      "paper_id": "https://openalex.org/W3049675384",
+      "title": "Machine learning for chemical discovery"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.4208/cicp.oa-2020-0185",
+      "paper_id": "https://openalex.org/W3089372361",
+      "title": "Machine Learning and Computational Mathematics"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1145/3616865",
+      "paper_id": "https://openalex.org/W3092541244",
+      "title": "Fairness in Machine Learning: A Survey"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "unavailable",
+      "doi": "https://doi.org/10.1038/s41566-020-00716-4",
+      "paper_id": "https://openalex.org/W3106714810",
+      "title": "Machine learning and applications in ultrafast photonics"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1080/05704928.2020.1859525",
+      "paper_id": "https://openalex.org/W3118836895",
+      "title": "Applications of machine learning in spectroscopy"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "unavailable",
+      "doi": "https://doi.org/10.1016/j.apenergy.2021.116452",
+      "paper_id": "https://openalex.org/W3122220845",
+      "title": "A review of machine learning in building load prediction"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1016/j.egyai.2021.100049",
+      "paper_id": "https://openalex.org/W3122333722",
+      "title": "Machine learning for advanced energy materials"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1002/inf2.12167",
+      "paper_id": "https://openalex.org/W3125983160",
+      "title": "Machine learning in polymer informatics"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1007/s12525-021-00475-2",
+      "paper_id": "https://openalex.org/W3153990350",
+      "title": "Machine learning and deep learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1016/j.bej.2021.108054",
+      "paper_id": "https://openalex.org/W3162278734",
+      "title": "Machine learning for biochemical engineering: A review"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1145/3459664",
+      "paper_id": "https://openalex.org/W3178594337",
+      "title": "Machine Learning into Metaheuristics: A Survey and Taxonomy"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.2174/13892029mte2andulz",
+      "paper_id": "https://openalex.org/W3182064909",
+      "title": "Machine Learning in Healthcare"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1016/j.jfineco.2021.08.017",
+      "paper_id": "https://openalex.org/W3196503391",
+      "title": "Machine learning in the Chinese stock market"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1503/cmaj.202434",
+      "paper_id": "https://openalex.org/W3197078525",
+      "title": "Implementing machine learning in medicine"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1147/rd.33.0210",
+      "paper_id": "https://openalex.org/W3198350258",
+      "title": "Some Studies in Machine Learning Using the Game of Checkers"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1111/jofi.13090",
+      "paper_id": "https://openalex.org/W3209809080",
+      "title": "Predictably Unequal? The Effects of Machine Learning on Credit Markets"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1002/cite.202100083",
+      "paper_id": "https://openalex.org/W3210002453",
+      "title": "Machine Learning in Chemical Engineering: A Perspective"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1016/j.egyai.2021.100128",
+      "paper_id": "https://openalex.org/W3216449647",
+      "title": "Machine learning for combustion"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1093/rfs/hhaa009",
+      "paper_id": "https://openalex.org/W4205539948",
+      "title": "Empirical Asset Pricing via Machine Learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1145/3494672",
+      "paper_id": "https://openalex.org/W4210736086",
+      "title": "A Review on Fairness in Machine Learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "unavailable",
+      "doi": "https://doi.org/10.2200/s00737ed1v01y201610aim033",
+      "paper_id": "https://openalex.org/W4210966338",
+      "title": "Lifelong Machine Learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1109/access.2022.3151248",
+      "paper_id": "https://openalex.org/W4211016117",
+      "title": "Machine Learning and Deep Learning Approaches for CyberSecurity: A Review"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "unavailable",
+      "doi": "https://doi.org/10.1146/annurev.cs.04.060190.002221",
+      "paper_id": "https://openalex.org/W4212837215",
+      "title": "Machine Learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1109/ms.2016.114",
+      "paper_id": "https://openalex.org/W4214495460",
+      "title": "Machine Learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.35940/ijitee.l3550.1081219",
+      "paper_id": "https://openalex.org/W4235275829",
+      "title": "Machine Learning and Deep Learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1103/revmodphys.94.031003",
+      "paper_id": "https://openalex.org/W4295101746",
+      "title": "Colloquium: Machine learning in nuclear physics"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1177/117693510600200030",
+      "paper_id": "https://openalex.org/W4296886862",
+      "title": "Applications of Machine Learning in Cancer Prediction and Prognosis"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1093/advances/nmac103",
+      "paper_id": "https://openalex.org/W4297207068",
+      "title": "Machine Learning in Nutrition Research"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1007/s12525-022-00598-0",
+      "paper_id": "https://openalex.org/W4308751002",
+      "title": "Artificial intelligence and machine learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1007/s12652-023-04530-y",
+      "paper_id": "https://openalex.org/W4319039935",
+      "title": "Machine learning in crime prediction"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1111/2041-210x.14061",
+      "paper_id": "https://openalex.org/W4320733708",
+      "title": "Machine learning and deep learning—A review for ecologists"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1561/500000064",
+      "paper_id": "https://openalex.org/W4388492808",
+      "title": "Financial Machine Learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.1109/access.2024.3365349",
+      "paper_id": "https://openalex.org/W4391759599",
+      "title": "A Machine Learning-Oriented Survey on Tiny Machine Learning"
+    },
+    {
+      "abstract_source": null,
+      "abstract_status": "withheld",
+      "doi": "https://doi.org/10.21275/art20203995",
+      "paper_id": "https://openalex.org/W4400134761",
+      "title": "Machine Learning Algorithms - A Review"
+    }
+  ],
+  "papers_screened": 100,
+  "papers_without_accepted_usage": 100,
+  "protected_sha256": {
+    "data/cleaned_papers.json": "a05fc99d215da1b3dc88de9fa44126fe1cb87836b15e91f32dcea976f556825a",
+    "data/raw_papers.json": "4227e502751cfa10ecc3b16aa96586ce327c01d08ec1e405f2b36f9925b07dd4",
+    "outputs/knowledge_graph.json": "fd6c7f023864b105085ff9fa0db18ad2462bb2fec2d5cd6132d6cd6d0e37115f"
+  },
+  "public_release": {
+    "active_review_ids": [
+      "47-01"
+    ],
+    "distribution": "public_derivative",
+    "historical_external_registry_sha256": "7b4fd8f1d74cdbb6e3fcd0c81fcc4dfa469f1e01830db0e4755f9835b8df128e",
+    "historical_queue_sha256": "532389244d137aeaae43d778de78135a8803cbf9b68814389f30b67a8084c9ca",
+    "historical_review_ledger_sha256": "8f409968e02ff56989cd0b85cf67827e0c4e195028495e4dc87e1f7197b8f786",
+    "historical_vocabulary_sha256": "5cad39257bc6fbc8fc06bf2e84a32a01cbce81d3d8e60ba10dfce02026c5b905",
+    "withheld_reviews": [
+      {
+        "document_version": "Publisher version of record (public abstract)",
+        "historical_status": "accepted",
+        "method_id": "m0003",
+        "paper_id": "https://openalex.org/W2606916050",
+        "predicate": "MENTIONS_METHOD",
+        "public_status": "withheld_for_redistribution",
+        "reference": "https://www.sciencedirect.com/science/article/pii/S0957417417302415",
+        "review_date": "2026-12-03",
+        "review_id": "47-02",
+        "reviewer": "Syed Abdullah Bin Masood",
+        "scope": "bankruptcy prediction comparator discussion"
+      },
+      {
+        "document_version": "Publisher version of record (public abstract)",
+        "historical_status": "accepted",
+        "method_id": "m0004",
+        "paper_id": "https://openalex.org/W2606916050",
+        "predicate": "USES_METHOD",
+        "public_status": "withheld_for_redistribution",
+        "reference": "https://www.sciencedirect.com/science/article/pii/S0957417417302415",
+        "review_date": "2026-12-03",
+        "review_id": "47-03",
+        "reviewer": "Syed Abdullah Bin Masood",
+        "scope": "one year ahead bankruptcy prediction"
+      },
+      {
+        "document_version": "arXiv:1112.5441v1 (preprint)",
+        "historical_status": "accepted",
+        "method_id": "m0002",
+        "paper_id": "https://openalex.org/W2020786104",
+        "predicate": "USES_METHOD",
+        "public_status": "withheld_for_redistribution",
+        "reference": "https://arxiv.org/pdf/1112.5441v1",
+        "review_date": "2026-12-03",
+        "review_id": "47-04",
+        "reviewer": "Syed Abdullah Bin Masood",
+        "scope": "kernel ridge regression hyperparameter selection"
+      },
+      {
+        "document_version": "arXiv:1112.5441v1 (preprint)",
+        "historical_status": "accepted",
+        "method_id": "m0005",
+        "paper_id": "https://openalex.org/W2020786104",
+        "predicate": "USES_METHOD",
+        "public_status": "withheld_for_redistribution",
+        "reference": "https://arxiv.org/pdf/1112.5441v1",
+        "review_date": "2026-12-03",
+        "review_id": "47-05",
+        "reviewer": "Syed Abdullah Bin Masood",
+        "scope": "functional derivative projection"
+      },
+      {
+        "document_version": "Publisher version of record (2020, public excerpt)",
+        "historical_status": "accepted",
+        "method_id": "m0004",
+        "paper_id": "https://openalex.org/W4205539948",
+        "predicate": "MENTIONS_METHOD",
+        "public_status": "withheld_for_redistribution",
+        "reference": "https://academic.oup.com/rfs/article/33/5/2223/5758276",
+        "review_date": "2026-12-03",
+        "review_id": "47-06",
+        "reviewer": "Syed Abdullah Bin Masood",
+        "scope": "cross sectional stock return results"
+      }
+    ]
+  },
+  "review_decisions": [
+    {
+      "evidence": {
+        "approval_basis": "Explicit project-owner approval in the Step 47 completion request.",
+        "kind": "method_review",
+        "locator": "chars:0:19",
+        "method": [
+          "method",
+          "m0003"
+        ],
+        "paper_id": "https://openalex.org/W2606916050",
+        "predicate": "DESCRIBES_METHOD",
+        "rationale": "The project owner explicitly approved 47-01 as queued. Project evidence verification: The exact normalized keyword is connected to this work in the baseline. The proposed edge starts at the linked keyword node. The visible publisher keyword list does not list this term.",
+        "reference": "data/cleaned_papers.json#/30/keywords/18/name",
+        "review_date": "2026-12-03",
+        "review_id": "47-01",
+        "reviewer": "Syed Abdullah Bin Masood",
+        "reviewer_role": "project_owner",
+        "scope": "bankruptcy prediction keyword mapping",
+        "source": {
+          "kind": "keyword",
+          "path": "data/cleaned_papers.json",
+          "pointer": "/30/keywords/18/name",
+          "snapshot_sha256": "a05fc99d215da1b3dc88de9fa44126fe1cb87836b15e91f32dcea976f556825a",
+          "span": [
+            0,
+            19
+          ],
+          "text_sha256": "262ebef964f70aae7e76bbf6e4857273bdd953b05252f525ef46ec1366506058"
+        },
+        "source_type": "keyword",
+        "status": "accepted",
+        "subject": "https://openalex.org/keywords/logistic-regression",
+        "version": "a05fc99d215da1b3dc88de9fa44126fe1cb87836b15e91f32dcea976f556825a",
+        "vocabulary_content_sha256": "7b41d2e14f17580a98b8d5027ce2378c1a26026f38717a7e4bc9038a0af17100",
+        "vocabulary_release": "0.3.0"
+      },
+      "method_id": "m0003",
+      "outcome": "accepted",
+      "paper_id": "https://openalex.org/W2606916050",
+      "predicate": "DESCRIBES_METHOD",
+      "review_id": "47-01",
+      "review_state": "accepted"
+    }
+  ],
+  "review_ledger_sha256": "fc6f9c06ce5398e35f08b28289e4f788111d824fb25328f272eb02f06d562e93",
+  "review_outcomes": {
+    "accepted": 1
+  },
+  "review_states": {
+    "accepted": 1
+  },
+  "source_counts": {
+    "keyword": 758,
+    "publication_metadata": 621,
+    "title": 100,
+    "topic": 300
+  },
+  "vocabulary_sha256": "0c0e986fd95e621529e6fb15f3c23e3e0474151713bab1a5f9b6bc9c79f4b787",
+  "vocabulary_status": {
+    "approved": 4,
+    "proposed": 1
+  },
+  "vocabulary_version": "0.3.0"
+}

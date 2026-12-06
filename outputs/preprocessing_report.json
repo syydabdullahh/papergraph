@@ -1,0 +1,85 @@
+{
+  "record_counts": {
+    "raw": 100,
+    "cleaned": 100,
+    "duplicate_paper_records_merged": 0,
+    "rejected": 0
+  },
+  "duplicate_relationships_merged": {
+    "authors": 0,
+    "topics": 0,
+    "keywords": 0,
+    "publication_sources": 27,
+    "author_institutions": 0,
+    "referenced_works": 0
+  },
+  "malformed_values_removed": {},
+  "malformed_dois": [],
+  "metadata_conflicts": {
+    "count": 0,
+    "details": []
+  },
+  "validation": {
+    "status": "passed",
+    "records_checked": 100,
+    "records_passed": 100,
+    "records_failed": 0,
+    "rejected_records": []
+  },
+  "document_types": {
+    "article": 100
+  },
+  "publication_year_range": {
+    "min": 1959,
+    "max": 2024
+  },
+  "unique_entities": {
+    "authors_by_id": 353,
+    "institutions_by_id": 217,
+    "topics_by_id": 140,
+    "subfields_by_id": 55,
+    "fields_by_id": 20,
+    "domains_by_id": 4,
+    "keywords_by_id": 547,
+    "keywords_by_normalized_name": 547,
+    "publication_sources_by_id": 157
+  },
+  "missing_information": {
+    "papers_without": {
+      "title": 0,
+      "type": 0,
+      "publication_year": 0,
+      "doi": 7,
+      "cited_by_count": 0,
+      "authors": 0,
+      "topics": 0,
+      "keywords": 0,
+      "publication_sources": 1,
+      "referenced_work_ids": 8,
+      "institutions": 12,
+      "primary_source": 2
+    },
+    "authorships_without_author_id": 18,
+    "authorships_without_author_name": 0,
+    "authorships_without_institutions": 32,
+    "institution_links_without_id": 0,
+    "keyword_links_without_id": 0,
+    "topic_links_without": {
+      "subfield": 0,
+      "field": 0,
+      "domain": 0
+    }
+  },
+  "relationship_counts": {
+    "authorships": 382,
+    "author_institutions": 520,
+    "paper_topics": 300,
+    "paper_keywords": 758,
+    "paper_sources": 332,
+    "references": 9567,
+    "references_inside_collection": 38,
+    "references_outside_collection": 9529,
+    "distinct_referenced_works": 8597,
+    "distinct_referenced_works_outside_collection": 8576
+  }
+}

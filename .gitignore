@@ -1,0 +1,29 @@
+# Python virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+.envrc
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+node_modules/
+
+# VS Code local settings
+.vscode/
+
+# Local verification artifacts
+/outputs/step51/
+/outputs/step52/
+/outputs/step52_2/
+/outputs/footer-verification/*.png

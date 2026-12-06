@@ -1,0 +1,320 @@
+{
+  "approved_method_nodes": 4,
+  "approved_method_relationships": {
+    "DESCRIBES_METHOD": 1,
+    "MENTIONS_METHOD": 0,
+    "USES_METHOD": 0
+  },
+  "demonstrations_run": 15,
+  "execution": {
+    "authority_load_ms": 23914.881,
+    "machine": "AMD64",
+    "networkx": "3.7",
+    "python": "3.13.2",
+    "system": "Windows",
+    "timed_scope": "One process and one engine. Each measurement follows a warmup and includes resolution, search, proof verification and result construction. It excludes JSON and disk I/O.",
+    "timings": [
+      {
+        "examined_steps": 16,
+        "median_ms": 7.8467,
+        "query_id": "Q1",
+        "result_count": 8,
+        "samples_ms": [
+          12.9384,
+          10.7988,
+          4.6837,
+          4.5641,
+          7.8467
+        ],
+        "scenario": "business_field",
+        "stop_reasons": []
+      },
+      {
+        "examined_steps": 3,
+        "median_ms": 0.8395,
+        "query_id": "Q2",
+        "result_count": 1,
+        "samples_ms": [
+          0.8884,
+          0.8437,
+          0.8395,
+          0.8344,
+          0.8234
+        ],
+        "scenario": "author_affiliation",
+        "stop_reasons": []
+      },
+      {
+        "examined_steps": 21,
+        "median_ms": 5.3709,
+        "query_id": "Q3",
+        "result_count": 7,
+        "samples_ms": [
+          5.3709,
+          5.1506,
+          5.6757,
+          6.275,
+          3.3546
+        ],
+        "scenario": "bankruptcy_topic_institutions",
+        "stop_reasons": []
+      },
+      {
+        "examined_steps": 9,
+        "median_ms": 1.7163,
+        "query_id": "Q4",
+        "result_count": 2,
+        "samples_ms": [
+          1.7163,
+          1.6879,
+          1.7511,
+          1.6942,
+          4.2427
+        ],
+        "scenario": "journal_coauthors",
+        "stop_reasons": []
+      },
+      {
+        "examined_steps": 113,
+        "median_ms": 4.1914,
+        "query_id": "Q5",
+        "result_count": 12,
+        "samples_ms": [
+          6.083,
+          5.9919,
+          3.4633,
+          4.1914,
+          3.3605
+        ],
+        "scenario": "common_external_references",
+        "stop_reasons": [
+          "result_limit"
+        ]
+      },
+      {
+        "examined_steps": 21,
+        "median_ms": 4.6682,
+        "query_id": "Q6",
+        "result_count": 21,
+        "samples_ms": [
+          4.9653,
+          5.9315,
+          4.5743,
+          4.6682,
+          4.4385
+        ],
+        "scenario": "medical_education_citations",
+        "stop_reasons": []
+      },
+      {
+        "examined_steps": 14,
+        "median_ms": 9.0554,
+        "query_id": "Q7",
+        "result_count": 3,
+        "samples_ms": [
+          9.0554,
+          9.5056,
+          10.4991,
+          4.925,
+          5.8185
+        ],
+        "scenario": "primary_journal_topics",
+        "stop_reasons": []
+      },
+      {
+        "examined_steps": 10,
+        "median_ms": 2.4261,
+        "query_id": "Q8",
+        "result_count": 8,
+        "samples_ms": [
+          2.4261,
+          2.6123,
+          3.6579,
+          2.3526,
+          1.8145
+        ],
+        "scenario": "collected_work_membership",
+        "stop_reasons": [
+          "result_limit"
+        ]
+      },
+      {
+        "examined_steps": 10,
+        "median_ms": 3.3705,
+        "query_id": "Q9",
+        "result_count": 8,
+        "samples_ms": [
+          3.3705,
+          2.5603,
+          2.5253,
+          3.9043,
+          4.8711
+        ],
+        "scenario": "shared_machine_learning_keyword",
+        "stop_reasons": [
+          "result_limit"
+        ]
+      },
+      {
+        "examined_steps": 0,
+        "median_ms": 0.0969,
+        "query_id": "Q10",
+        "result_count": 0,
+        "samples_ms": [
+          0.1395,
+          0.1052,
+          0.0969,
+          0.0899,
+          0.0888
+        ],
+        "scenario": "random_forest_credited_authors",
+        "stop_reasons": []
+      },
+      {
+        "examined_steps": 0,
+        "median_ms": 0.4268,
+        "query_id": "Q11",
+        "result_count": 0,
+        "samples_ms": [
+          0.4361,
+          0.4268,
+          0.424,
+          0.4281,
+          0.424
+        ],
+        "scenario": "pca_materials_science_institutions",
+        "stop_reasons": []
+      },
+      {
+        "examined_steps": 4,
+        "median_ms": 0.3876,
+        "query_id": "Q12",
+        "result_count": 0,
+        "samples_ms": [
+          0.3965,
+          0.3885,
+          0.3876,
+          0.3809,
+          0.3802
+        ],
+        "scenario": "author_affiliation_and_random_forest",
+        "stop_reasons": []
+      },
+      {
+        "examined_steps": 103,
+        "median_ms": 2.1423,
+        "query_id": "Q13",
+        "result_count": 3,
+        "samples_ms": [
+          1.2106,
+          2.9782,
+          1.2241,
+          2.7711,
+          2.1423
+        ],
+        "scenario": "logistic_regression_evidence_levels",
+        "stop_reasons": []
+      },
+      {
+        "examined_steps": 5,
+        "median_ms": 0.4249,
+        "query_id": "Q8",
+        "result_count": 4,
+        "samples_ms": [
+          0.4519,
+          0.4472,
+          0.4249,
+          0.4244,
+          0.4244
+        ],
+        "scenario": "external_work_membership",
+        "stop_reasons": [
+          "result_limit"
+        ]
+      },
+      {
+        "examined_steps": 0,
+        "median_ms": 0.1087,
+        "query_id": "Q10",
+        "result_count": 0,
+        "samples_ms": [
+          0.1277,
+          0.1156,
+          0.1087,
+          0.1044,
+          0.1024
+        ],
+        "scenario": "logistic_regression_usage_unknown",
+        "stop_reasons": []
+      }
+    ],
+    "validation_and_index_setup_ms": 2467.728,
+    "warm_runs_per_demonstration": 5
+  },
+  "existing_reasoning": {
+    "proofs_by_rule": {
+      "R1": 2,
+      "R2": 2,
+      "R3": 3,
+      "R4": 9,
+      "R5": 1,
+      "R6": 81,
+      "R7": 8,
+      "R8": 1,
+      "R9": 9
+    },
+    "total_proofs_verified": 116
+  },
+  "graph_counts": {
+    "citations": {
+      "external": 9529,
+      "internal": 38
+    },
+    "edges": 23038,
+    "evidence_records": 13273,
+    "nodes": 10600,
+    "work_roles": {
+      "collected_article": 100,
+      "external_stub": 8576
+    }
+  },
+  "graphs_and_authority_preserved": true,
+  "method_usage_coverage": {
+    "articles_with_accepted_usage": 0,
+    "collected_articles": 100
+  },
+  "protected_sha256_after": {
+    "data/cleaned_papers.json": "a05fc99d215da1b3dc88de9fa44126fe1cb87836b15e91f32dcea976f556825a",
+    "data/external_method_evidence.json": "3cade36d27596b2b674c35dc7c832feebc9f118ea6cc5f37440eca2d46db00c9",
+    "data/raw_papers.json": "4227e502751cfa10ecc3b16aa96586ce327c01d08ec1e405f2b36f9925b07dd4",
+    "data/research_method_vocabulary.json": "0c0e986fd95e621529e6fb15f3c23e3e0474151713bab1a5f9b6bc9c79f4b787",
+    "outputs/graph_build_report.json": "a41f1fc385369e08e97f84babefe7095505b2421fe9e9a76b9e1d673fcdd8199",
+    "outputs/knowledge_graph.json": "fd6c7f023864b105085ff9fa0db18ad2462bb2fec2d5cd6132d6cd6d0e37115f",
+    "outputs/knowledge_graph_enriched.json": "1fdc3feafd9097986426e60e14288b354bcd42c3f91fac3a57d4744857878797",
+    "outputs/method_integration_report.json": "d5f2f04523d58fcf34f85b8e7cc2fa8908ae2fec85e27c8a329b883cd5dadbad",
+    "outputs/reasoning_report.json": "f3c96b9d97e46a7c7e2d4c5db31b353b3a8f2de1784b50fe2afc066e80cbf137",
+    "review_ledger": "fc6f9c06ce5398e35f08b28289e4f788111d824fb25328f272eb02f06d562e93"
+  },
+  "protected_sha256_before": {
+    "data/cleaned_papers.json": "a05fc99d215da1b3dc88de9fa44126fe1cb87836b15e91f32dcea976f556825a",
+    "data/external_method_evidence.json": "3cade36d27596b2b674c35dc7c832feebc9f118ea6cc5f37440eca2d46db00c9",
+    "data/raw_papers.json": "4227e502751cfa10ecc3b16aa96586ce327c01d08ec1e405f2b36f9925b07dd4",
+    "data/research_method_vocabulary.json": "0c0e986fd95e621529e6fb15f3c23e3e0474151713bab1a5f9b6bc9c79f4b787",
+    "outputs/graph_build_report.json": "a41f1fc385369e08e97f84babefe7095505b2421fe9e9a76b9e1d673fcdd8199",
+    "outputs/knowledge_graph.json": "fd6c7f023864b105085ff9fa0db18ad2462bb2fec2d5cd6132d6cd6d0e37115f",
+    "outputs/knowledge_graph_enriched.json": "1fdc3feafd9097986426e60e14288b354bcd42c3f91fac3a57d4744857878797",
+    "outputs/method_integration_report.json": "d5f2f04523d58fcf34f85b8e7cc2fa8908ae2fec85e27c8a329b883cd5dadbad",
+    "outputs/reasoning_report.json": "f3c96b9d97e46a7c7e2d4c5db31b353b3a8f2de1784b50fe2afc066e80cbf137",
+    "review_ledger": "fc6f9c06ce5398e35f08b28289e4f788111d824fb25328f272eb02f06d562e93"
+  },
+  "queries_implemented": 13,
+  "query_inference_proofs_verified": 69,
+  "results_artifact": {
+    "bytes": 360826,
+    "path": "outputs/query_results.json",
+    "sha256": "2f0f84c15fd016999b904d2b96751d998457c8a8b2c0bc73ddee70794b1e99e3"
+  },
+  "step": 48,
+  "validation_status": "passed",
+  "witness_paths_verified": 84
+}

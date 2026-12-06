@@ -1,0 +1,74 @@
+{
+  "authority_sha256": {
+    "baseline": "fd6c7f023864b105085ff9fa0db18ad2462bb2fec2d5cd6132d6cd6d0e37115f",
+    "external_registry": "3cade36d27596b2b674c35dc7c832feebc9f118ea6cc5f37440eca2d46db00c9",
+    "reviews": "fc6f9c06ce5398e35f08b28289e4f788111d824fb25328f272eb02f06d562e93",
+    "vocabulary": "0c0e986fd95e621529e6fb15f3c23e3e0474151713bab1a5f9b6bc9c79f4b787"
+  },
+  "baseline_graph_sha256": "fd6c7f023864b105085ff9fa0db18ad2462bb2fec2d5cd6132d6cd6d0e37115f",
+  "citations": {
+    "external": 9529,
+    "internal": 38
+  },
+  "conflicts": [],
+  "edges": 23038,
+  "edges_by_predicate": {
+    "CITES": 9567,
+    "DESCRIBES_METHOD": 1,
+    "HAS_AFFILIATION": 520,
+    "HAS_AUTHOR": 364,
+    "HAS_AUTHORSHIP": 382,
+    "HAS_KEYWORD": 758,
+    "HAS_SOURCE": 332,
+    "HAS_TOPIC": 300,
+    "INSTANCE_OF": 10586,
+    "IS_A": 13,
+    "MENTIONS_METHOD": 0,
+    "PART_OF": 215,
+    "USES_METHOD": 0
+  },
+  "evidence_records": 13273,
+  "execution": {
+    "graph_bytes": 7780928,
+    "graph_sha256": "1fdc3feafd9097986426e60e14288b354bcd42c3f91fac3a57d4744857878797"
+  },
+  "missing_information": {
+    "authorships_without_institutions": 32,
+    "papers_without_accepted_method_usage": 100,
+    "papers_without_doi": 7,
+    "papers_without_institutions": 12,
+    "papers_without_primary_source": 2,
+    "papers_without_references": 8,
+    "papers_without_sources": 1
+  },
+  "nodes": 10600,
+  "nodes_by_kind": {
+    "Author": 353,
+    "Authorship": 382,
+    "Domain": 4,
+    "Field": 20,
+    "Institution": 217,
+    "Keyword": 547,
+    "KnowledgeClass": 14,
+    "PublicationSource": 188,
+    "ResearchMethod": 4,
+    "ResearchTopic": 140,
+    "Subfield": 55,
+    "Work": 8676
+  },
+  "scoped_observations": {
+    "institution": 0,
+    "keyword": 0,
+    "source": 31,
+    "topic": 0
+  },
+  "unresolved_authorships": 18,
+  "validation": {
+    "round_trip_equal": true,
+    "status": "passed"
+  },
+  "work_roles": {
+    "collected_article": 100,
+    "external_stub": 8576
+  }
+}

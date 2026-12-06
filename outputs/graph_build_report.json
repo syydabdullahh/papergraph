@@ -1,0 +1,89 @@
+{
+  "citations": {
+    "external": 9529,
+    "internal": 38
+  },
+  "conflicts": [],
+  "edges": 23033,
+  "edges_by_predicate": {
+    "CITES": 9567,
+    "DESCRIBES_METHOD": 0,
+    "HAS_AFFILIATION": 520,
+    "HAS_AUTHOR": 364,
+    "HAS_AUTHORSHIP": 382,
+    "HAS_KEYWORD": 758,
+    "HAS_SOURCE": 332,
+    "HAS_TOPIC": 300,
+    "INSTANCE_OF": 10582,
+    "IS_A": 13,
+    "MENTIONS_METHOD": 0,
+    "PART_OF": 215,
+    "USES_METHOD": 0
+  },
+  "evidence_records": 13268,
+  "execution": {
+    "construction_seconds": 18.167,
+    "graph_bytes": 7774238,
+    "graph_sha256": "fd6c7f023864b105085ff9fa0db18ad2462bb2fec2d5cd6132d6cd6d0e37115f",
+    "networkx": "3.7",
+    "peak_traced_python_bytes": 125986164,
+    "python": "3.13.2",
+    "seconds_through_round_trip": 64.998
+  },
+  "input_checksums_after": {
+    "data/cleaned_papers.json": "a05fc99d215da1b3dc88de9fa44126fe1cb87836b15e91f32dcea976f556825a",
+    "data/raw_papers.json": "4227e502751cfa10ecc3b16aa96586ce327c01d08ec1e405f2b36f9925b07dd4"
+  },
+  "input_checksums_before": {
+    "data/cleaned_papers.json": "a05fc99d215da1b3dc88de9fa44126fe1cb87836b15e91f32dcea976f556825a",
+    "data/raw_papers.json": "4227e502751cfa10ecc3b16aa96586ce327c01d08ec1e405f2b36f9925b07dd4"
+  },
+  "missing_information": {
+    "authorships_without_institutions": 32,
+    "papers_without_accepted_method_usage": 100,
+    "papers_without_doi": 7,
+    "papers_without_institutions": 12,
+    "papers_without_primary_source": 2,
+    "papers_without_references": 8,
+    "papers_without_sources": 1
+  },
+  "nodes": 10596,
+  "nodes_by_kind": {
+    "Author": 353,
+    "Authorship": 382,
+    "Domain": 4,
+    "Field": 20,
+    "Institution": 217,
+    "Keyword": 547,
+    "KnowledgeClass": 14,
+    "PublicationSource": 188,
+    "ResearchMethod": 0,
+    "ResearchTopic": 140,
+    "Subfield": 55,
+    "Work": 8676
+  },
+  "scoped_observations": {
+    "institution": 0,
+    "keyword": 0,
+    "source": 31,
+    "topic": 0
+  },
+  "unresolved_authorships": 18,
+  "upstream_conflicts": {
+    "details": [],
+    "path": "outputs/preprocessing_report.json",
+    "pointer": "/metadata_conflicts/details",
+    "sha256": "ddd04d2c08db43df9dfc384e041964cfc5da3c9c9c73185efce1e5698c038d0d"
+  },
+  "validation": {
+    "datasets_unchanged": true,
+    "invalid_facts": 0,
+    "round_trip_equal": true,
+    "snapshot_evidence_verified": true,
+    "status": "passed"
+  },
+  "work_roles": {
+    "collected_article": 100,
+    "external_stub": 8576
+  }
+}
